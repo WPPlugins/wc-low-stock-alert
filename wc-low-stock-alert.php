@@ -2,10 +2,9 @@
 /*
  * Plugin Name:       Low Stock Alert for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/wc-low-stock-alert/
- * Description:       Receive instant email alerts when any WooCommerce product stock runs low. Stay ahead and prevent lost sales due to out-of-stock items.
- * Version:           1.0.0
+ * Description:       Rule-based low-stock alerting for WooCommerce. Watch the products that matter, decide who hears about it, and see every notification that was sent.
+ * Version:           3.0.0
  * Requires at least: 5.8
- * Tested up to:      6.8
  * Requires PHP:      7.4
  * Author:            Tarikul
  * Author URI:        https://profiles.wordpress.org/tarikulalways/
@@ -16,50 +15,53 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
-class LSAW_Low_Stock {
+define( 'LSAW_PLUGIN_FILE', __FILE__ );
+define( 'LSAW_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
+define( 'LSAW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-    public function __construct() {
-        define( 'LSAW_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
-        define( 'LSAW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+/*
+ * The cache-busting contract: this constant, package.json "version" and the
+ * emitted assets/build/admin.{VERSION}.js|css filename must all match. Bump the
+ * three together or the enqueued path resolves to a file webpack never wrote.
+ */
+define( 'LSAW_VERSION', '3.0.0' );
 
-        add_action( 'admin_notices', [ $this, 'lsaw_show_woocommerce_alert' ] );
-        add_action( 'plugins_loaded', [ $this, 'lsaw_run' ] );
+require_once LSAW_PLUGIN_PATH . 'includes/class-autoloader.php';
+\LSAW\Autoloader::register();
 
-        register_activation_hook( __FILE__, [ $this, 'lsaw_plugin_activate' ] );
-    }
+require_once LSAW_PLUGIN_PATH . 'includes/freemius.php';
 
-    public function lsaw_show_woocommerce_alert() {
-        if ( ! class_exists( 'WooCommerce' ) ) {
-            ?>
-            <div class="notice notice-error is-dismissible">
-                <p>
-                    <strong><?php echo esc_html__( 'Low Stock Alert:', 'wc-low-stock-alert' ); ?></strong>
-                    <?php echo esc_html__( 'This plugin requires WooCommerce to be installed and activated.', 'wc-low-stock-alert' ); ?>
-                </p>
-            </div>
-            <?php
-        }
-    }
+if ( lsaw_fs() ) {
+	// The Pro add-on initializes itself on this.
+	do_action( 'lsaw_fs_loaded' );
 
-    public function lsaw_run() {
-        if ( ! class_exists( 'WooCommerce' ) ) {
-            return;
-        }
-
-        require_once LSAW_PLUGIN_PATH . 'includes/class-controller.php';
-
-        // Global controller instance
-        $GLOBALS['lsaw_controller'] = new \LSAW\Includes\LSAW_Controller();
-    }
-
-    public function lsaw_plugin_activate() {
-        require_once LSAW_PLUGIN_PATH . 'includes/class-activation.php';
-        \LSAW\Includes\Activation::active_lsaw();
-    }
-
+	// Freemius owns the uninstall hook once it is loaded.
+	lsaw_fs()->add_action( 'after_uninstall', array( \LSAW\Install\Uninstaller::class, 'run' ) );
+} else {
+	register_uninstall_hook( __FILE__, array( \LSAW\Install\Uninstaller::class, 'run' ) );
 }
 
-new LSAW_Low_Stock();
+/**
+ * The single entitlement choke point.
+ *
+ * Free code calls this and never `defined( 'LSAW_PRO_VERSION' )` or a class
+ * check — "Pro installed" is not the same thing as "Pro licensed", and
+ * conflating them is how a lapsed licence keeps unlocking paid features. The
+ * Pro plugin (or Freemius) filters this to the real entitlement.
+ */
+if ( ! function_exists( 'lsaw_pro_can_use_premium_code' ) ) {
+	/**
+	 * @return bool
+	 */
+	function lsaw_pro_can_use_premium_code(): bool {
+		return (bool) apply_filters( 'lsaw_pro_can_use_premium_code', false );
+	}
+}
+
+register_activation_hook( __FILE__, array( \LSAW\Plugin::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( \LSAW\Plugin::class, 'deactivate' ) );
+
+\LSAW\Plugin::instance();

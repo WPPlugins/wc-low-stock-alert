@@ -1,0 +1,1593 @@
+@tailwind base;
+@tailwind components;
+/* `@tailwind utilities` is emitted at the BOTTOM of this file — see the note
+ * above that line for why the order matters. */
+
+/**
+ * Design tokens.
+ *
+ * A `--lsaw-` prefixed CSS-var layer so Tailwind's named colors and the
+ * `.lsaw-*` component classes both resolve to runtime-themeable values. Dark
+ * mode is a swap of THIS block and nothing else — no component class, and no
+ * JSX, ever branches on the theme.
+ *
+ * Three rules hold the system together:
+ *
+ *   1. A colour has a FILL token and an INK token, never one doing both jobs.
+ *      `--lsaw-primary` is only ever a background with white on it;
+ *      `--lsaw-primary-ink` is the same hue retuned until it passes 4.5:1 as
+ *      text on the current surface. One token for both is what made every
+ *      `text-primary` label fail contrast on the dark theme.
+ *   2. Borders come in exactly three weights — control, card, hairline — and
+ *      each has one token. Anything else and a page of cards turns into a grid.
+ *   3. Radius and shadow are scales, not per-component decisions.
+ */
+:root {
+	/* ---- Type -------------------------------------------------------- */
+	/* Inter when the OS or another plugin has it, then the native UI stack.
+	 * Nothing is fetched: a WP.org plugin must render identically on an
+	 * air-gapped install, so a webfont is not an option and the ramp,
+	 * weights and numerals below are where the typographic quality comes
+	 * from instead. */
+	--lsaw-font: 'Inter', 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--lsaw-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+		monospace;
+
+	/* ---- Radius ------------------------------------------------------ */
+	--lsaw-r-sm: 6px; /* controls, inputs, buttons, chips, icon tiles */
+	--lsaw-r-md: 8px;
+	--lsaw-r-lg: 12px;
+	--lsaw-r-pill: 999px;
+
+	/* ---- Brand ------------------------------------------------------- */
+	/* KodeZen primary (#006BFF). A hover, an active and an ink step sit
+	 * around it, each measured rather than eyeballed. */
+	--lsaw-primary: #006bff;
+	--lsaw-primary-hover: #0058d6;
+	--lsaw-primary-active: #0047b0;
+	--lsaw-primary-ink: #0055cc; /* 6.6:1 on white */
+	--lsaw-primary-on: #ffffff; /* text that sits on --lsaw-primary */
+
+	/* Back-compat aliases. The Tailwind config and the 2.x bundle both read
+	 * these names; they now point at the tokens above. */
+	--lsaw-primary-color: var(--lsaw-primary);
+	--lsaw-primary-color-dark: var(--lsaw-primary-hover);
+	--lsaw-primary-light: #eff6ff;
+	--lsaw-secondary-color: #eef2f6;
+
+	/* ---- Text -------------------------------------------------------- */
+	--lsaw-text-color: #141a24;
+	--lsaw-subtitle-color: #646c73;
+	--lsaw-muted-2: #8e949a;
+
+	/* ---- Surfaces ---------------------------------------------------- */
+	--lsaw-surface: #ffffff; /* cards, panels, the app bar */
+	--lsaw-surface-2: #f9fafb;
+	--lsaw-body-background: #f6f7f8;
+
+	/* ---- Borders: three weights, three tokens ------------------------ */
+	--lsaw-border-strong: #d0d5dd;
+	--lsaw-border: #e0e4e8;
+	--lsaw-rule: #eef0f2;
+	--lsaw-border-color: var(--lsaw-border); /* back-compat alias */
+
+	/* ---- Focus ------------------------------------------------------- */
+	/* One ring, every interactive element. 3px at ~32% alpha reads clearly on
+	 * both themes without the 2px solid outline that core uses, which clips
+	 * against a neighbouring control in a dense toolbar. */
+	--lsaw-focus: rgba(0, 107, 255, 0.34);
+	--lsaw-focus-ring: 0 0 0 3px var(--lsaw-focus);
+
+	/* ---- Elevation --------------------------------------------------- */
+	/* Cards get a border and NO shadow; shadows are reserved for things that
+	 * genuinely float above the page. A page of shadowed cards inside wp-admin
+	 * reads as floating debris. */
+	--lsaw-shadow-xs: 0 1px 2px rgba(21, 32, 43, 0.05);
+	--lsaw-shadow: 0 1px 2px rgba(21, 32, 43, 0.06), 0 1px 1px rgba(21, 32, 43, 0.04);
+	--lsaw-shadow-md: 0 4px 14px rgba(21, 32, 43, 0.08), 0 1px 3px rgba(21, 32, 43, 0.06);
+	--lsaw-shadow-lg: 0 18px 44px rgba(21, 32, 43, 0.16), 0 2px 8px rgba(21, 32, 43, 0.08);
+
+	/* ---- Tint family: selected rows, info fills, the header tile ----- */
+	--lsaw-tint: #eff6ff;
+	--lsaw-tint-weak: #f5f9ff;
+	--lsaw-tint-ink: #00429e;
+	--lsaw-tint-border: #b9d6ff;
+	--lsaw-nav-active-bg: #eff6ff;
+
+	/* ---- Status palette ---------------------------------------------- */
+	/* Semantic, not brand: amber warns, red is out, violet is the neutral
+	 * "backorder" case, teal is a completed send. Each has a fill, an ink
+	 * measured against that fill, and a border — so a pill, a notice and a
+	 * row accent in the same status are provably the same colour. */
+	--lsaw-badge-low: #92400e;
+	--lsaw-badge-low-bg: #fef3c7;
+	--lsaw-badge-low-border: #fcd34d;
+	--lsaw-badge-out: #991b1b;
+	--lsaw-badge-out-bg: #fee2e2;
+	--lsaw-badge-out-border: #fca5a5;
+	--lsaw-badge-backorder: #5b21b6;
+	--lsaw-badge-backorder-bg: #ede9fe;
+	--lsaw-badge-backorder-border: #d8c9f8;
+	--lsaw-badge-sent: #166534;
+	--lsaw-badge-sent-bg: #dcfce7;
+	--lsaw-badge-sent-border: #86efac;
+	--lsaw-badge-pending: #5a6572;
+	--lsaw-badge-pending-bg: #f1f3f5;
+	--lsaw-badge-pending-border: #e0e4e8;
+
+	/* ---- Add-on teal ------------------------------------------------- */
+	/* Deliberately not the brand blue: an add-on is a separate thing you
+	 * licence, and the colour says so before the badge does. */
+	--lsaw-addon-bg: #e4f4f1;
+	--lsaw-addon-border: #bfe4dd;
+	--lsaw-addon-ink: #0c6b62;
+
+	/* ---- Feedback surfaces ------------------------------------------- */
+	--lsaw-danger-bg: #fee2e2;
+	--lsaw-danger-border: #fca5a5;
+	--lsaw-danger-ink: #991b1b;
+	--lsaw-danger-ink-2: #8a2b24;
+	--lsaw-warn-bg: #fef3c7;
+	--lsaw-warn-border: #fcd34d;
+	--lsaw-warn-ink: #92400e;
+	--lsaw-success-bg: #dcfce7;
+	--lsaw-success-border: #86efac;
+	--lsaw-success-ink: #166534;
+
+	/* ---- The Pro tier ----------------------------------------------- */
+	/* One token, three former copies. The gradient is FIXED across themes —
+	 * it is the one element that must look identical everywhere it appears,
+	 * so a screenshot of the upgrade CTA is always the same picture. */
+	/* The light end is darkened from #7c5cf0: white on that measured 4.52:1,
+	 * which clears AA by 0.02 — no headroom at all for the 9.5px PRO chip,
+	 * which is small text and needs the full 4.5. This end is 5.08:1, the
+	 * dark end 6.48:1. */
+	--lsaw-pro-gradient: linear-gradient(135deg, #7353e8, #4b46df);
+	--lsaw-pro-shadow: 0 1px 2px rgba(75, 70, 223, 0.32);
+
+	/* ---- Controls ---------------------------------------------------- */
+	--lsaw-switch-off: #aeb7c2; /* 2.9:1 on white — a track, not text */
+
+	/* ---- Chart series ----------------------------------------------- */
+	/* Fixed across themes so a screenshot of the dashboard means the same
+	 * thing whichever theme it was taken in. Mid-tone and saturated, which is
+	 * the only band that stays legible on both #ffffff and #1b2431. */
+	--lsaw-series-low: #e9a13b;
+	--lsaw-series-out: #dc5247;
+	--lsaw-series-back: #3a86d9;
+
+	--lsaw-scrim: rgba(13, 20, 29, 0.42);
+}
+
+/**
+ * Dark theme. Only token values change — no component class is rewritten.
+ * The attribute lands on the app root (and on <html>, so anything we portal
+ * out of the root still resolves the same palette).
+ */
+html[data-theme='dark'] #lsaw-app,
+#lsaw-app[data-theme='dark'] {
+	/* Fill and ink diverge here, which is the whole reason they are separate
+	 * tokens. The fill stays dark enough for white text (4.6:1); the ink
+	 * lightens until it passes against the dark surface (8.2:1). Running one
+	 * value through both jobs is what put every `text-primary` label at 3.0:1
+	 * on this theme. */
+	--lsaw-primary: #006bff;
+	--lsaw-primary-hover: #2e86ff;
+	--lsaw-primary-active: #0058d6;
+	--lsaw-primary-ink: #7db2ff;
+	--lsaw-primary-light: #14284d;
+	--lsaw-secondary-color: #232f3f;
+
+	--lsaw-text-color: #e7ecf2;
+	--lsaw-subtitle-color: #9aa7b6;
+	--lsaw-muted-2: #76828f;
+
+	--lsaw-surface: #1b2431;
+	--lsaw-surface-2: #202b3a;
+	--lsaw-body-background: #121822;
+
+	--lsaw-border-strong: #3a475a;
+	--lsaw-border: #2c3747;
+	--lsaw-rule: #232e3d;
+
+	--lsaw-focus: rgba(125, 178, 255, 0.36);
+
+	/* Shadows do almost nothing on a dark canvas, so the raised layers lean on
+	 * a deeper, larger spread instead of a tighter, darker one. */
+	--lsaw-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--lsaw-shadow: 0 1px 2px rgba(0, 0, 0, 0.36), 0 1px 1px rgba(0, 0, 0, 0.24);
+	--lsaw-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.44), 0 1px 3px rgba(0, 0, 0, 0.3);
+	--lsaw-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.36);
+
+	--lsaw-tint: #14284d;
+	--lsaw-tint-weak: #121e33;
+	--lsaw-tint-ink: #a9cbff;
+	--lsaw-tint-border: #24467f;
+	--lsaw-nav-active-bg: #14284d;
+
+	/* Status pills: light tinted backgrounds go muddy on dark panels, so the
+	 * ink brightens and the fill becomes a low-alpha wash of the same hue. */
+	--lsaw-badge-low: #f5c278;
+	--lsaw-badge-low-bg: rgba(233, 161, 59, 0.18);
+	--lsaw-badge-low-border: rgba(233, 161, 59, 0.38);
+	--lsaw-badge-out: #f6a7a0;
+	--lsaw-badge-out-bg: rgba(220, 82, 71, 0.2);
+	--lsaw-badge-out-border: rgba(220, 82, 71, 0.4);
+	--lsaw-badge-backorder: #c6b2f8;
+	--lsaw-badge-backorder-bg: rgba(124, 92, 240, 0.22);
+	--lsaw-badge-backorder-border: rgba(124, 92, 240, 0.42);
+	--lsaw-badge-sent: #7fd8bf;
+	--lsaw-badge-sent-bg: rgba(14, 110, 78, 0.24);
+	--lsaw-badge-sent-border: rgba(14, 110, 78, 0.5);
+	--lsaw-badge-pending: #9aa7b6;
+	--lsaw-badge-pending-bg: rgba(154, 167, 182, 0.14);
+	--lsaw-badge-pending-border: rgba(154, 167, 182, 0.28);
+
+	--lsaw-addon-bg: rgba(12, 107, 98, 0.24);
+	--lsaw-addon-border: #2d5f58;
+	--lsaw-addon-ink: #7fd8bf;
+
+	--lsaw-danger-bg: rgba(220, 82, 71, 0.16);
+	--lsaw-danger-border: #6d3230;
+	--lsaw-danger-ink: #f6a7a0;
+	--lsaw-danger-ink-2: #e9b8b3;
+	--lsaw-warn-bg: rgba(233, 161, 59, 0.14);
+	--lsaw-warn-border: #6a5324;
+	--lsaw-warn-ink: #f5c278;
+	--lsaw-success-bg: rgba(14, 110, 78, 0.18);
+	--lsaw-success-border: #2d5f58;
+	--lsaw-success-ink: #7fd8bf;
+
+	--lsaw-switch-off: #4a5768;
+
+	--lsaw-scrim: rgba(6, 9, 14, 0.62);
+	color-scheme: dark;
+
+	/* The faint wash used in light mode vanishes against a dark surface, so the
+	 * locked cards get a stronger one to stay distinguishable. */
+	.lsaw-locked::before {
+		background: linear-gradient(120deg, rgba(115, 83, 232, 0.18), rgba(75, 70, 223, 0.1));
+	}
+}
+
+/**
+ * Full-bleed: drop wp-admin's gutters so the app bar sits flush against the
+ * admin sidebar and spans the whole content area.
+ *
+ * Keyed off `lsaw-app-screen`, a class the plugin adds via `admin_body_class`
+ * on exactly the two screens that mount the app. We can't target WordPress's
+ * own generated body class here: a submenu's is built from sanitize_title() of
+ * the translated parent menu title, so it changes with the site's locale. The
+ * Logs submenu is a plain PHP table and keeps wp-admin's normal gutters.
+ */
+body.lsaw-app-screen {
+	#wpcontent {
+		padding-left: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+
+	/* Tint the surrounding admin canvas so the centered column reads as a sheet.
+	 * These nodes live outside the app root, so the value is spelled out rather
+	 * than inherited from the token block above. */
+	#wpcontent,
+	#wpbody-content {
+		background: #f6f7f8;
+	}
+}
+
+html[data-theme='dark'] body.lsaw-app-screen {
+	#wpcontent,
+	#wpbody-content {
+		background: #121822;
+	}
+}
+
+/**
+ * Scoped preflight. Tailwind's global preflight is off (it would break the
+ * admin chrome), so the essentials are replicated here against the mount node:
+ * the border defaults that make `border-*` utilities render as a 1px token
+ * line, and the button reset that stops the browser's native chrome from
+ * showing through the app bar's ghost buttons.
+ *
+ * This block MUST come before `@tailwind utilities`. `[type='button']` is an
+ * attribute selector, which carries the same specificity weight as a class — so
+ * `#lsaw-app [type='button']` ties exactly with `#lsaw-app .bg-primary` and the
+ * later rule wins. Utilities are emitted at the end of the file, so a
+ * background utility on a <button type="button"> beats this reset, which is
+ * what you want.
+ */
+#lsaw-app *,
+#lsaw-app ::before,
+#lsaw-app ::after {
+	box-sizing: border-box;
+	border-width: 0;
+	border-style: solid;
+	border-color: var(--lsaw-border);
+}
+
+#lsaw-app button,
+#lsaw-app input,
+#lsaw-app optgroup,
+#lsaw-app select,
+#lsaw-app textarea {
+	font-family: inherit;
+	font-size: 100%;
+	font-weight: inherit;
+	line-height: inherit;
+	color: inherit;
+	margin: 0;
+}
+
+#lsaw-app button,
+#lsaw-app [type='button'],
+#lsaw-app [type='submit'] {
+	-webkit-appearance: button;
+	appearance: button;
+	background-color: transparent;
+	background-image: none;
+	text-transform: none;
+	cursor: pointer;
+}
+
+#lsaw-app a {
+	color: inherit;
+	text-decoration: none;
+}
+
+
+/* Scope everything to our mount node so we never leak into WP admin. */
+#lsaw-app {
+	margin: 0;
+	background: var(--lsaw-body-background);
+	color: var(--lsaw-text-color);
+	min-height: calc(100vh - 32px);
+
+	/* The app's own typeface, declared once. wp-admin's stack is inherited
+	 * otherwise, which means the numbers in every table and stat card render
+	 * proportionally — columns of figures that never line up. */
+	font-family: var(--lsaw-font);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-feature-settings: 'cv05' 1; /* straight-sided l, in Inter only */
+
+	/* ------------------------------------------------------------------
+	 * Focus. One ring, declared once, inherited by everything.
+	 *
+	 * `:focus-visible` rather than `:focus`, so a mouse click on a row or a
+	 * button does not leave a ring behind — the ring is for the keyboard, and
+	 * showing it on click is what makes people style it away again.
+	 * ---------------------------------------------------------------- */
+	:focus-visible {
+		outline: none;
+		box-shadow: var(--lsaw-focus-ring);
+		border-color: var(--lsaw-primary);
+	}
+
+	/* A row or a cell cannot carry a box-shadow convincingly (the table's
+	 * overflow clips it), so those get an inset ring instead. */
+	tr:focus-visible,
+	td:focus-visible {
+		box-shadow: inset 0 0 0 2px var(--lsaw-primary);
+	}
+
+	/* ---- Page shell -------------------------------------------------- */
+	.lsaw-page {
+		padding: 24px 28px 56px;
+		max-width: 1280px;
+		width: 100%;
+		margin: 0 auto;
+		box-sizing: border-box;
+	}
+
+	.lsaw-section-title {
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: -0.006em;
+		color: var(--lsaw-text-color);
+		margin: 0;
+	}
+
+	.lsaw-section-sub {
+		font-size: 12px;
+		line-height: 1.5;
+		color: var(--lsaw-subtitle-color);
+		margin: 4px 0 0;
+	}
+
+	.lsaw-fine-print {
+		font-size: 11.5px;
+		line-height: 1.5;
+		color: var(--lsaw-subtitle-color);
+	}
+
+	/* Machine strings — SKUs, keys and IDs read better in a mono face, and
+	 * tabular figures keep a column of them aligned. */
+	.lsaw-mono {
+		font-family: var(--lsaw-font-mono);
+		font-size: 12px;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.01em;
+	}
+
+	/* ---- Cards ------------------------------------------------------
+	 * ONE card pattern. `.lsaw-card` used to be a second one — 24px padding,
+	 * a shadow, a different radius — which meant the License panel and the
+	 * locked Pro teasers sat visibly apart from every other panel on the same
+	 * screen. It is now an alias, kept because four call sites and the 2.x
+	 * bundle still name it.
+	 * ---------------------------------------------------------------- */
+	.lsaw-panel,
+	.lsaw-card {
+		background: var(--lsaw-surface);
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-md);
+		padding: 20px 22px;
+	}
+
+	/* ---- App header. Full-bleed bar above every screen. --------------
+	 * Sticky, so the breadcrumb and the theme/license controls stay reachable
+	 * on the long screens (Logs, Products) instead of scrolling away. `top` is
+	 * the admin bar's height, which is fixed over the viewport down to 600px —
+	 * below that wp-admin lets it scroll off, so the offset goes to 0 (see the
+	 * breakpoints at the end of this file).
+	 * ---------------------------------------------------------------- */
+	.lsaw-appbar {
+		position: sticky;
+		top: 32px;
+		z-index: 30;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		/* Full-bleed: the logo tile sits on the left edge and the actions on the
+		 * right edge of the screen, independent of the centred page below. */
+		padding: 12px 28px;
+		background: var(--lsaw-surface);
+		border-bottom: 1px solid var(--lsaw-border);
+		flex-wrap: wrap;
+	}
+
+	.lsaw-appbar__logo {
+		display: flex;
+		flex-shrink: 0;
+		padding: 0;
+		background: none;
+		border: 0;
+		cursor: pointer;
+
+		img {
+			display: block;
+			width: 28px;
+			height: 28px;
+		}
+	}
+
+	/* ---- Breadcrumb. The header's only title treatment. --------------
+	 * The last crumb IS the page's <h1>, so the screen keeps exactly one, and
+	 * the ancestors are real buttons on the hash router rather than decoration.
+	 * ---------------------------------------------------------------- */
+	.lsaw-crumbs {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 2px 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.lsaw-crumbs__item {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.lsaw-crumbs__sep {
+		margin: 0 2px;
+		color: var(--lsaw-muted-2);
+		flex-shrink: 0;
+	}
+
+	.lsaw-crumbs__link {
+		padding: 2px 5px;
+		margin: 0 -5px;
+		border-radius: var(--lsaw-r-sm);
+		background: none;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 24px;
+		color: var(--lsaw-subtitle-color);
+		cursor: pointer;
+		white-space: nowrap;
+		transition: color 0.12s ease, background 0.12s ease;
+
+		&:hover {
+			color: var(--lsaw-text-color);
+			background: var(--lsaw-surface-2);
+		}
+
+		&:focus-visible {
+			color: var(--lsaw-text-color);
+			box-shadow: var(--lsaw-focus-ring);
+			outline: none;
+		}
+	}
+
+	.lsaw-crumbs__current {
+		margin: 0;
+		padding: 0;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 24px;
+		letter-spacing: 0;
+		color: var(--lsaw-text-color);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Form fields.
+	 *
+	 * Two sizes and nothing else: 40px for a field you fill in, 36px for a
+	 * control you pick from in a toolbar. 36px is also the button height, so
+	 * a filter select, a search field and a ghost button in the same toolbar
+	 * share a centre line — they used to be 34/34/36 and visibly stepped.
+	 * ---------------------------------------------------------------- */
+	.lsaw-input-title {
+		display: block;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 18px;
+		color: var(--lsaw-text-color);
+	}
+
+	.lsaw-input {
+		border: 1px solid var(--lsaw-border-strong);
+		min-height: 40px;
+		width: 100%;
+		padding: 0 12px;
+		border-radius: var(--lsaw-r-sm);
+		box-sizing: border-box;
+		background: var(--lsaw-surface);
+		color: var(--lsaw-text-color);
+		font-size: 13px;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&--sm {
+			max-width: 160px;
+		}
+
+		&::placeholder {
+			color: var(--lsaw-muted-2);
+		}
+
+		&:hover:not(:disabled):not(:read-only) {
+			border-color: var(--lsaw-muted-2);
+		}
+
+		&:focus {
+			border-color: var(--lsaw-primary);
+			box-shadow: var(--lsaw-focus-ring);
+			outline: none;
+		}
+
+		&[aria-invalid='true'] {
+			border-color: var(--lsaw-danger-ink);
+		}
+
+		/* A read-only field is not broken, so it must not look disabled. The
+		 * hint beside it says who can change the value. */
+		&:read-only:not(:disabled) {
+			background: var(--lsaw-surface-2);
+			color: var(--lsaw-subtitle-color);
+		}
+
+		/* Also matches fields inside a disabled <fieldset> (the locked Pro
+		 * previews), since :disabled matches inherited-disabled elements. */
+		&:disabled {
+			background: var(--lsaw-secondary-color);
+			color: var(--lsaw-subtitle-color);
+			cursor: not-allowed;
+
+			&:hover {
+				border-color: var(--lsaw-border-strong);
+			}
+		}
+	}
+
+	/* The toolbar search keeps `type="search"` for its semantics, but WebKit's
+	 * built-in clear button only exists in WebKit — so it is removed and the
+	 * component draws its own, which every engine gets. */
+	.lsaw-control[type='search'] {
+		-webkit-appearance: none;
+		appearance: none;
+
+		&::-webkit-search-cancel-button,
+		&::-webkit-search-decoration {
+			-webkit-appearance: none;
+			appearance: none;
+			display: none;
+		}
+	}
+
+	.lsaw-control {
+		border: 1px solid var(--lsaw-border-strong);
+		border-radius: var(--lsaw-r-sm);
+		min-height: 36px;
+		padding: 0 11px;
+		font-size: 13px;
+		background: var(--lsaw-surface);
+		color: var(--lsaw-text-color);
+		box-sizing: border-box;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+		&::placeholder {
+			color: var(--lsaw-muted-2);
+		}
+
+		&:hover:not(:disabled) {
+			border-color: var(--lsaw-muted-2);
+		}
+
+		&:focus {
+			border-color: var(--lsaw-primary);
+			box-shadow: var(--lsaw-focus-ring);
+			outline: none;
+		}
+	}
+
+	/* Toolbar: search + filters + trailing actions, wrapping on narrow screens.
+	 *
+	 * No bottom margin: spacing is the caller's decision, set with a utility
+	 * at the usage site. */
+	.lsaw-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Buttons.
+	 *
+	 * The base owns the geometry and every variant owns only colour. Variants
+	 * used to each re-declare their own font size and padding, which is how
+	 * the app ended up with four button heights and no two toolbars aligned.
+	 * ---------------------------------------------------------------- */
+	.lsaw-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 7px;
+		min-height: 36px;
+		padding: 0 14px;
+		font-family: inherit;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1;
+		white-space: nowrap;
+		border: 1px solid transparent;
+		border-radius: var(--lsaw-r-sm);
+		cursor: pointer;
+		transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+			box-shadow 0.15s ease;
+
+		&:disabled {
+			opacity: 0.55;
+			cursor: not-allowed;
+			box-shadow: none;
+		}
+
+		/* Compact row action — the Edit/Duplicate/Delete cluster in a table. */
+		&--sm {
+			min-height: 30px;
+			padding: 0 10px;
+			font-size: 12px;
+			font-weight: 500;
+			gap: 5px;
+		}
+
+		&--primary {
+			background: var(--lsaw-primary);
+			color: var(--lsaw-primary-on);
+			box-shadow: var(--lsaw-shadow-xs);
+
+			&:hover:not(:disabled) {
+				background: var(--lsaw-primary-hover);
+			}
+
+			&:active:not(:disabled) {
+				background: var(--lsaw-primary-active);
+			}
+		}
+
+		/* A text action, not a button. Keeps the 36px height so it still lines
+		 * up in a row of real buttons, but carries no box. */
+		&--secondary {
+			background: transparent;
+			color: var(--lsaw-primary-ink);
+			padding-left: 0;
+			padding-right: 0;
+
+			&:hover:not(:disabled) {
+				color: var(--lsaw-primary-hover);
+				text-decoration: underline;
+			}
+		}
+
+		&--ghost {
+			background: var(--lsaw-surface);
+			color: var(--lsaw-subtitle-color);
+			border-color: var(--lsaw-border-strong);
+			font-weight: 500;
+
+			&:hover:not(:disabled) {
+				background: var(--lsaw-surface-2);
+				color: var(--lsaw-text-color);
+				border-color: var(--lsaw-muted-2);
+			}
+		}
+
+		&--tint {
+			background: var(--lsaw-tint);
+			color: var(--lsaw-tint-ink);
+			border-color: var(--lsaw-tint-border);
+
+			&:hover:not(:disabled) {
+				background: var(--lsaw-nav-active-bg);
+				border-color: var(--lsaw-primary);
+			}
+		}
+
+		&--addon {
+			background: var(--lsaw-addon-ink);
+			color: #fff;
+
+			&:hover:not(:disabled) {
+				filter: brightness(1.08);
+			}
+		}
+
+		&--danger {
+			background: var(--lsaw-danger-ink);
+			color: #fff;
+
+			&:hover:not(:disabled) {
+				filter: brightness(1.08);
+			}
+		}
+
+		&--danger-outline {
+			background: transparent;
+			color: var(--lsaw-danger-ink);
+			border-color: var(--lsaw-danger-border);
+			font-weight: 500;
+
+			&:hover:not(:disabled) {
+				background: var(--lsaw-danger-bg);
+				border-color: var(--lsaw-danger-ink);
+			}
+		}
+
+		/* Icon-only action. Square, so it does not read as a text button that
+		 * lost its label. Neutral by default: this variant also carries the
+		 * theme toggle and the drawer's close button, and a red hover on
+		 * either of those promises a destructive action that is not there. */
+		&--icon {
+			padding: 0;
+			width: 36px;
+			min-height: 36px;
+			background: transparent;
+			color: var(--lsaw-subtitle-color);
+			border-color: var(--lsaw-border-strong);
+
+			&:hover:not(:disabled) {
+				background: var(--lsaw-surface-2);
+				color: var(--lsaw-text-color);
+				border-color: var(--lsaw-muted-2);
+			}
+		}
+
+		/* Destructive icon action — remove a recipient, stop notifying a role.
+		 * Red only on hover: a row of permanently red bins reads as a warning
+		 * about the rows themselves. */
+		&--icon-danger:hover:not(:disabled) {
+			background: var(--lsaw-danger-bg);
+			color: var(--lsaw-danger-ink);
+			border-color: var(--lsaw-danger-border);
+		}
+
+		/* The upgrade CTA. Fixed gradient in both themes — it is the one
+		 * element that must look identical everywhere it appears. */
+		&--upgrade {
+			background-image: var(--lsaw-pro-gradient);
+			color: #fff;
+			box-shadow: var(--lsaw-pro-shadow);
+
+			&:hover:not(:disabled) {
+				filter: brightness(1.07);
+			}
+		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Status pills.
+	 *
+	 * A hairline border joins the fill: on the dark theme the fills are
+	 * low-alpha washes, and without an edge a pill dissolves into the panel
+	 * behind it.
+	 * ---------------------------------------------------------------- */
+	.lsaw-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 2px 9px;
+		border: 1px solid transparent;
+		border-radius: var(--lsaw-r-pill);
+		font-size: 11px;
+		font-weight: 600;
+		line-height: 17px;
+		letter-spacing: 0.005em;
+		white-space: nowrap;
+
+		&--low {
+			background: var(--lsaw-badge-low-bg);
+			border-color: var(--lsaw-badge-low-border);
+			color: var(--lsaw-badge-low);
+		}
+
+		&--out {
+			background: var(--lsaw-badge-out-bg);
+			border-color: var(--lsaw-badge-out-border);
+			color: var(--lsaw-badge-out);
+		}
+
+		&--backorder {
+			background: var(--lsaw-badge-backorder-bg);
+			border-color: var(--lsaw-badge-backorder-border);
+			color: var(--lsaw-badge-backorder);
+		}
+
+		&--sent {
+			background: var(--lsaw-badge-sent-bg);
+			border-color: var(--lsaw-badge-sent-border);
+			color: var(--lsaw-badge-sent);
+		}
+
+		&--pending {
+			background: var(--lsaw-badge-pending-bg);
+			border-color: var(--lsaw-badge-pending-border);
+			color: var(--lsaw-badge-pending);
+		}
+
+		&--info {
+			background: var(--lsaw-tint);
+			border-color: var(--lsaw-tint-border);
+			color: var(--lsaw-tint-ink);
+		}
+	}
+
+	/* Add-on chip. Teal, to sit apart from both the brand blue and the PRO
+	 * gradient — three tiers, three visual languages. */
+	.lsaw-addon-badge {
+		display: inline-block;
+		padding: 2px 5px;
+		border-radius: 4px;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: var(--lsaw-addon-bg);
+		border: 1px solid var(--lsaw-addon-border);
+		color: var(--lsaw-addon-ink);
+	}
+
+	/* The PRO chip. Off the plugin's own palette on purpose: the gradient
+	 * reads as a separate, premium tier rather than more admin chrome. */
+	.lsaw-pro-badge {
+		display: inline-block;
+		padding: 2px 6px;
+		border-radius: 4px;
+		font-size: 9.5px;
+		font-weight: 700;
+		line-height: 1.3;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: #fff;
+		background-image: var(--lsaw-pro-gradient);
+	}
+
+	/* ------------------------------------------------------------------
+	 * Tables. The wrapper scrolls and the table keeps a floor width: squeezing
+	 * columns shatters cell content and clips the Actions column off the
+	 * right edge, which is how a user loses the Delete button entirely.
+	 * ---------------------------------------------------------------- */
+	.lsaw-table-wrap {
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-md);
+		overflow-x: auto;
+		/* The gradient is pinned to the right edge and scrolls away with the
+		 * content, so it reads as "there is more over here" rather than as a
+		 * decorative border. */
+		background:
+			linear-gradient(to left, var(--lsaw-rule), transparent) right center / 18px 100% no-repeat
+			local;
+	}
+
+	.lsaw-table {
+		width: 100%;
+		min-width: 880px;
+		border-collapse: collapse;
+		background: var(--lsaw-surface);
+		font-variant-numeric: tabular-nums;
+
+		thead tr {
+			background: var(--lsaw-surface-2);
+		}
+
+		th {
+			text-align: left;
+			padding: 10px 12px;
+			font-size: 10.5px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--lsaw-subtitle-color);
+			border-bottom: 1px solid var(--lsaw-border);
+			white-space: nowrap;
+		}
+
+		td {
+			padding: 12px;
+			font-size: 12.5px;
+			color: var(--lsaw-text-color);
+			border-bottom: 1px solid var(--lsaw-rule);
+		}
+
+		tbody tr:last-child td {
+			border-bottom: 0;
+		}
+
+		tbody tr {
+			transition: background-color 0.12s ease;
+		}
+
+		tbody tr.is-selected {
+			background: var(--lsaw-tint-weak);
+		}
+
+		tbody tr.is-clickable {
+			cursor: pointer;
+
+			&:hover {
+				background: var(--lsaw-tint-weak);
+			}
+		}
+	}
+
+	/* Loading rows. A shimmer in the shape of the table beats a spinner over a
+	 * blank page: the layout does not jump when the data lands. */
+	.lsaw-skeleton {
+		height: 40px;
+		border-radius: var(--lsaw-r-sm);
+		background: linear-gradient(
+			90deg,
+			var(--lsaw-rule) 0%,
+			var(--lsaw-surface-2) 50%,
+			var(--lsaw-rule) 100%
+		);
+		background-size: 200% 100%;
+		animation: lsaw-shimmer 1.5s ease-in-out infinite;
+	}
+
+	/* ---- Feedback panels -------------------------------------------- */
+	.lsaw-notice {
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-md);
+		padding: 13px 15px;
+		font-size: 12.5px;
+		line-height: 1.55;
+		color: var(--lsaw-subtitle-color);
+		background: var(--lsaw-surface-2);
+
+		&--danger {
+			background: var(--lsaw-danger-bg);
+			border-color: var(--lsaw-danger-border);
+			color: var(--lsaw-danger-ink-2);
+		}
+
+		&--warn {
+			background: var(--lsaw-warn-bg);
+			border-color: var(--lsaw-warn-border);
+			color: var(--lsaw-warn-ink);
+		}
+
+		&--info {
+			background: var(--lsaw-tint);
+			border-color: var(--lsaw-tint-border);
+			color: var(--lsaw-tint-ink);
+		}
+
+		&--success {
+			background: var(--lsaw-success-bg);
+			border-color: var(--lsaw-success-border);
+			color: var(--lsaw-success-ink);
+		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Toast. Reports the outcome of a save, so it has to survive long enough
+	 * to be read and be dismissible — an error that vanishes on a timer is an
+	 * error the user never saw.
+	 * ---------------------------------------------------------------- */
+	.lsaw-toast {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		max-width: min(420px, calc(100vw - 48px));
+		padding: 12px 14px;
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-md);
+		background: var(--lsaw-surface);
+		box-shadow: var(--lsaw-shadow-lg);
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: var(--lsaw-text-color);
+		animation: lsaw-toast-in 0.18s ease-out;
+
+		&--error {
+			border-color: var(--lsaw-danger-border);
+			background: var(--lsaw-danger-bg);
+			color: var(--lsaw-danger-ink-2);
+		}
+
+		&--success {
+			border-color: var(--lsaw-success-border);
+			background: var(--lsaw-success-bg);
+			color: var(--lsaw-success-ink);
+		}
+
+		&__icon {
+			display: flex;
+			flex-shrink: 0;
+			margin-top: 1px;
+		}
+
+		&__body {
+			flex: 1;
+			min-width: 0;
+			font-weight: 500;
+		}
+
+		&__close {
+			display: flex;
+			flex-shrink: 0;
+			align-items: center;
+			justify-content: center;
+			width: 22px;
+			height: 22px;
+			margin: -2px -4px 0 0;
+			padding: 0;
+			border: 0;
+			border-radius: 4px;
+			background: transparent;
+			color: inherit;
+			opacity: 0.6;
+			cursor: pointer;
+
+			&:hover {
+				opacity: 1;
+			}
+		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Toggle switch.
+	 *
+	 * The focus ring goes on the TRACK, not the input: the input is 0×0 and
+	 * `opacity:0`, so a ring on it is invisible and the switch was the one
+	 * control a keyboard user could reach but never see.
+	 * ---------------------------------------------------------------- */
+	.lsaw-cb-switch {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.lsaw-cb-switcher {
+		position: relative;
+		display: inline-block;
+		width: 38px;
+		height: 22px;
+		flex-shrink: 0;
+
+		input {
+			opacity: 0;
+			width: 0;
+			height: 0;
+			position: absolute;
+
+			&:checked + .lsaw-cb-slider {
+				background: var(--lsaw-primary);
+
+				&::before {
+					transform: translateX(16px);
+				}
+			}
+
+			&:focus-visible + .lsaw-cb-slider {
+				box-shadow: var(--lsaw-focus-ring);
+			}
+
+			&:disabled + .lsaw-cb-slider {
+				opacity: 0.5;
+				cursor: not-allowed;
+			}
+		}
+	}
+
+	.lsaw-cb-slider {
+		position: absolute;
+		inset: 0;
+		cursor: pointer;
+		background: var(--lsaw-switch-off);
+		border-radius: var(--lsaw-r-pill);
+		transition: background-color 0.18s ease, box-shadow 0.15s ease;
+
+		&::before {
+			content: '';
+			position: absolute;
+			height: 16px;
+			width: 16px;
+			left: 3px;
+			top: 3px;
+			background: #fff;
+			border-radius: 50%;
+			box-shadow: 0 1px 2px rgba(21, 32, 43, 0.28);
+			transition: transform 0.18s ease;
+		}
+	}
+
+	.lsaw-cb-switch__error {
+		display: block;
+		margin-top: 4px;
+		font-size: 11.5px;
+		color: var(--lsaw-danger-ink);
+	}
+
+	/* ------------------------------------------------------------------
+	 * Locked Pro teaser. A faint violet wash marks the card as belonging to
+	 * the paid tier without hiding the preview — the point is that the
+	 * merchant can see exactly what they would be buying.
+	 * ---------------------------------------------------------------- */
+	.lsaw-locked {
+		position: relative;
+		overflow: hidden;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(120deg, rgba(115, 83, 232, 0.05), rgba(75, 70, 223, 0.03));
+			pointer-events: none;
+		}
+
+		/* Keep the real content above the wash. */
+		> * {
+			position: relative;
+		}
+	}
+
+	/* The preview is inert via `fieldset[disabled]`; this is the visual echo. */
+	.lsaw-locked__preview {
+		opacity: 0.72;
+
+		/* Nothing inside should look clickable — it isn't. */
+		input,
+		select,
+		button,
+		label {
+			cursor: default;
+		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Role picker — the popover behind "Add role" on Notifications.
+	 *
+	 * Absolutely positioned against the button's wrapper rather than
+	 * portalled: it sits inside a panel that never clips, and staying in the
+	 * DOM flow keeps focus order natural for keyboard users.
+	 * ---------------------------------------------------------------- */
+	.lsaw-role-picker {
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 0;
+		z-index: 20;
+		width: min(340px, 100%);
+		min-width: 260px;
+		background: var(--lsaw-surface);
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-md);
+		box-shadow: var(--lsaw-shadow-md);
+		overflow: hidden;
+
+		&__search {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			padding: 10px 12px;
+			border-bottom: 1px solid var(--lsaw-rule);
+			color: var(--lsaw-subtitle-color);
+
+			input {
+				flex: 1;
+				min-width: 0;
+				border: 0;
+				background: transparent;
+				box-shadow: none;
+				outline: none;
+				padding: 0;
+				font-size: 13px;
+				color: var(--lsaw-text-color);
+
+				&::placeholder {
+					color: var(--lsaw-muted-2);
+				}
+
+				&:focus {
+					border: 0;
+					box-shadow: none;
+					outline: none;
+				}
+			}
+		}
+
+		&__close {
+			display: flex;
+			align-items: center;
+			border: 0;
+			background: transparent;
+			padding: 2px;
+			border-radius: 4px;
+			cursor: pointer;
+			color: var(--lsaw-subtitle-color);
+
+			&:hover {
+				color: var(--lsaw-text-color);
+			}
+		}
+
+		/* Capped so a site with hundreds of roles scrolls the list, never the
+		 * page — the panel below it must stay reachable. */
+		&__list {
+			max-height: 260px;
+			overflow-y: auto;
+			padding: 6px;
+		}
+
+		&__none {
+			margin: 0;
+			padding: 14px 9px;
+			font-size: 12px;
+			text-align: center;
+			color: var(--lsaw-subtitle-color);
+		}
+
+		&__divider {
+			margin: 8px 0 3px;
+			padding: 0 9px;
+			font-size: 10.5px;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--lsaw-subtitle-color);
+		}
+
+		&__locked {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			margin-top: 5px;
+			padding: 10px 9px;
+			border-top: 1px solid var(--lsaw-rule);
+			font-size: 11.5px;
+			color: var(--lsaw-subtitle-color);
+
+			/* The upgrade affordance is a <button> on the hash router, not an
+			 * outbound <a>, so the rule matches both: it stays an anchor-
+			 * looking link while staying in the app. */
+			a,
+			button {
+				margin-left: auto;
+				padding: 0;
+				background: none;
+				border: 0;
+				font-size: inherit;
+				font-weight: 600;
+				color: var(--lsaw-primary-ink);
+				cursor: pointer;
+
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
+
+		&__footer {
+			margin: 0;
+			padding: 9px 12px;
+			border-top: 1px solid var(--lsaw-rule);
+			font-size: 11px;
+			color: var(--lsaw-subtitle-color);
+		}
+	}
+
+	.lsaw-role-option {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: 9px 10px;
+		border: 0;
+		border-radius: var(--lsaw-r-sm);
+		background: transparent;
+		cursor: pointer;
+		text-align: left;
+		transition: background-color 0.12s ease;
+
+		&:hover {
+			background: var(--lsaw-surface-2);
+		}
+
+		&.is-active {
+			background: var(--lsaw-nav-active-bg);
+		}
+
+		/* Roles with no users cannot be notified. Dimmed rather than hidden —
+		 * a role you just emptied should still be findable. */
+		&.is-dim {
+			opacity: 0.6;
+		}
+
+		&__label {
+			flex: 1;
+			min-width: 0;
+			font-size: 12.5px;
+			font-weight: 500;
+			color: var(--lsaw-text-color);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&__meta {
+			flex-shrink: 0;
+			font-size: 11px;
+			color: var(--lsaw-subtitle-color);
+		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Raised layers. Drawers are for VIEWING detail; modals are reserved for
+	 * destructive confirmation.
+	 * ---------------------------------------------------------------- */
+	.lsaw-scrim {
+		position: fixed;
+		inset: 0;
+		background: var(--lsaw-scrim);
+		z-index: 100040;
+		animation: lsaw-fade-in 0.15s ease-out;
+	}
+
+	.lsaw-drawer {
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: 460px;
+		max-width: 92vw;
+		background: var(--lsaw-surface);
+		border-left: 1px solid var(--lsaw-border);
+		box-shadow: var(--lsaw-shadow-lg);
+		z-index: 100041;
+		display: flex;
+		flex-direction: column;
+		animation: lsaw-slide-in 0.2s ease-out;
+	}
+
+	.lsaw-dialog {
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 440px;
+		max-width: 92vw;
+		background: var(--lsaw-surface);
+		border: 1px solid var(--lsaw-border);
+		border-radius: var(--lsaw-r-lg);
+		box-shadow: var(--lsaw-shadow-lg);
+		z-index: 100051;
+		padding: 22px 24px;
+		animation: lsaw-pop-in 0.16s ease-out;
+	}
+
+	/* ------------------------------------------------------------------
+	 * Web breakpoints. Tablet first, because wp-admin's own sidebar already
+	 * eats 160px and the content column is narrower than the viewport
+	 * suggests at every width.
+	 * ---------------------------------------------------------------- */
+	@media (max-width: 1279px) {
+		.lsaw-page {
+			padding: 20px 20px 48px;
+		}
+
+		.lsaw-appbar {
+			padding: 12px 20px;
+		}
+	}
+
+	@media (max-width: 782px) {
+		.lsaw-page {
+			padding: 16px 16px 40px;
+		}
+
+		.lsaw-appbar {
+			padding: 12px 16px;
+			align-items: flex-start;
+			/* wp-admin's bar is 46px tall at this width and still fixed. */
+			top: 46px;
+		}
+
+		.lsaw-crumbs__link,
+		.lsaw-crumbs__current {
+			font-size: 13px;
+		}
+
+		.lsaw-panel,
+		.lsaw-card {
+			padding: 16px;
+		}
+
+		/* wp-admin switches to 40px inputs below this width for touch; match
+		 * it so our fields are not the small ones on the page. */
+		.lsaw-control {
+			min-height: 40px;
+		}
+
+		.lsaw-btn {
+			min-height: 40px;
+		}
+
+		.lsaw-btn--sm {
+			min-height: 32px;
+		}
+
+		.lsaw-btn--icon {
+			width: 40px;
+		}
+	}
+
+	/* Below 600px wp-admin stops pinning its own bar, so there is nothing to
+	 * offset the sticky header against. */
+	@media (max-width: 600px) {
+		.lsaw-appbar {
+			top: 0;
+		}
+	}
+}
+
+/* Respect the OS setting. Every animation here is decorative — none of them
+ * carries information that is lost by switching it off. */
+@media (prefers-reduced-motion: reduce) {
+	#lsaw-app * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+@keyframes lsaw-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes lsaw-fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes lsaw-slide-in {
+	from {
+		transform: translateX(16px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+@keyframes lsaw-pop-in {
+	from {
+		transform: translate(-50%, -50%) scale(0.97);
+		opacity: 0;
+	}
+
+	to {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 1;
+	}
+}
+
+@keyframes lsaw-toast-in {
+	from {
+		transform: translateY(-8px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+/* An unticked box needs an edge of its own: the CSS reset strips the border
+ * core draws, leaving nothing visible to click. */
+#lsaw-app input[type='checkbox']:not(:checked) {
+	background: var(--lsaw-surface);
+	border: 1px solid var(--lsaw-border-strong);
+}
+
+/* The page being shown. The icon-button geometry also resets colour, so this
+ * needs the extra weight to stay visible. */
+#lsaw-app .lsaw-btn[aria-current='page'] {
+	background: var(--lsaw-primary);
+	border-color: var(--lsaw-primary);
+	color: var(--lsaw-primary-on);
+}
+
+/* A disabled checkbox (an add-on channel that is not activated) keeps a
+ * visible box. Core fades it to a near-white border, which on a white card
+ * reads as a missing control rather than an unavailable one. */
+#lsaw-app input[type='checkbox']:disabled {
+	background: var(--lsaw-surface-2);
+	border: 1px solid var(--lsaw-border-strong);
+	opacity: 1;
+}
+
+/**
+ * Utilities LAST.
+ *
+ * `important: '#lsaw-app'` prefixes every utility with the mount node's id, so
+ * `#lsaw-app .pl-8` and `#lsaw-app .lsaw-control` have identical specificity —
+ * one id, one class each. A tie is broken by source order, so whichever block
+ * is emitted later wins outright.
+ *
+ * With the component layer last (as it was), a utility could never override a
+ * property a `.lsaw-*` class had already set. That is not a theoretical
+ * problem: `pl-8` on the toolbar search could not clear the icon, because
+ * `.lsaw-control`'s `padding` shorthand outranked it; `text-danger-ink` on the
+ * Delete row action could not turn it red, because `.lsaw-btn--ghost` had
+ * already set `color`; and `.lsaw-toolbar`'s margin could not be removed with
+ * `mb-0`. Each one failed silently — the class was in the markup and did
+ * nothing.
+ *
+ * Emitting utilities here restores Tailwind's intended cascade: components set
+ * the defaults, utilities adjust them at the call site.
+ */
+@tailwind utilities;

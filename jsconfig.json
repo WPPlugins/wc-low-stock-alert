@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "baseUrl": "dev",
+        "paths": {
+            "@Components/*": ["components/*"],
+            "@Pages/*": ["pages/*"],
+            "@Redux/*": ["redux/*"],
+            "@Utils/*": ["utils/*"],
+            "@Hooks/*": ["hooks/*"]
+        }
+    },
+    "include": ["dev"]
+}

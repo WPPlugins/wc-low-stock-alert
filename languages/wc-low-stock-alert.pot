@@ -1,0 +1,3128 @@
+# Copyright (C) 2026 Tarikul
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Low Stock Alert for WooCommerce 3.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wc-low-stock-alert\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-14T09:39:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wc-low-stock-alert\n"
+
+#. Plugin Name of the plugin
+#: wc-low-stock-alert.php
+msgid "Low Stock Alert for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wc-low-stock-alert.php
+msgid "https://wordpress.org/plugins/wc-low-stock-alert/"
+msgstr ""
+
+#. Description of the plugin
+#: wc-low-stock-alert.php
+msgid "Rule-based low-stock alerting for WooCommerce. Watch the products that matter, decide who hears about it, and see every notification that was sent."
+msgstr ""
+
+#. Author of the plugin
+#: wc-low-stock-alert.php
+msgid "Tarikul"
+msgstr ""
+
+#. Author URI of the plugin
+#: wc-low-stock-alert.php
+msgid "https://profiles.wordpress.org/tarikulalways/"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:69
+#: includes/Addons/Modules/class-slack-addon.php:27
+#: includes/Channels/class-slack-channel.php:23
+msgid "Slack"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:70
+msgid "Send low-stock alerts directly to a Slack channel."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:72
+msgid "Incoming-webhook delivery"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:73
+#: includes/Addons/class-addon-catalog.php:85
+msgid "Custom bot name"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:74
+msgid "Runs alongside email, not instead of it"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:81
+#: includes/Addons/Modules/class-discord-addon.php:27
+#: includes/Channels/class-discord-channel.php:32
+msgid "Discord"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:82
+msgid "Send inventory alerts to your Discord channels."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:84
+msgid "Channel webhooks"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:86
+msgid "Rich embed with SKU, stock and rule"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:93
+#: includes/Addons/class-addon-catalog.php:103
+msgid "Twilio SMS"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:94
+msgid "Text the person on shift when stock hits zero."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:96
+msgid "SMS via your own Twilio account"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:97
+msgid "Out-of-stock only by default"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:98
+msgid "Multiple recipient numbers"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:104
+msgid "Credentials and recipients for SMS alerts."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:109
+msgid "Account SID"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:116
+msgid "Auth token"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:123
+msgid "From number"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:130
+msgid "To numbers"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:132
+msgid "Comma-separated. Twilio charges per message sent."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:137
+msgid "Out-of-stock only"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:139
+msgid "Recommended — low-stock SMS gets noisy fast, and a muted phone helps nobody."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:146
+#: includes/Addons/Modules/class-webhooks-addon.php:27
+#: includes/Channels/class-webhooks-channel.php:23
+msgid "Webhooks"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:147
+msgid "Connect Low Stock Alert with any external system."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:149
+msgid "Structured JSON payloads"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:150
+msgid "Signed with a shared secret"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:151
+msgid "Retry a failed delivery from the log"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:158
+msgid "Custom Webhook Events"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:159
+msgid "Choose exactly which stock events fire a payload."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:161
+msgid "Per-event toggles"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:162
+msgid "Cuts payload volume on busy stores"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:163
+msgid "Requires the Webhooks addon"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:168
+msgid "Webhook Events"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:169
+msgid "Pick the events that fire a webhook."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:174
+msgid "Low stock reached"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:181
+#: includes/Domain/Alerts/class-alert-context.php:117
+#: dev/pages/DashboardPage/index.js:53
+#: dev/pages/DashboardPage/index.js:186
+#: dev/utils/helper.js:140
+msgid "Out of stock"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:188
+#: includes/Domain/Alerts/class-alert-context.php:118
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:167
+#: dev/pages/DashboardPage/index.js:54
+#: dev/utils/helper.js:141
+msgid "Back in stock"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:195
+msgid "Backorder started"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:204
+#: dev/components/AppHeader/index.js:60
+msgid "Reports & Analytics"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:205
+msgid "Scheduled stock reports and alert trend analysis."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:207
+msgid "Daily and weekly reports"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:208
+msgid "Stock and alert trends"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:209
+msgid "Scheduled email delivery"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:216
+#: includes/Addons/class-addon-catalog.php:226
+msgid "Multi-warehouse"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:217
+msgid "Track stock per location and alert the team responsible for each warehouse."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:219
+msgid "Per-location thresholds"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:220
+msgid "Location-scoped recipients"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:221
+msgid "Transfer suggestions"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:227
+msgid "Locations and who covers each one."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:232
+msgid "Track stock per location"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:239
+msgid "Locations"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:241
+msgid "Comma-separated. Stock is read per location from WooCommerce."
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:246
+msgid "Location recipients"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:248
+msgid "One per line as location:email — for example Manchester:mcr@store.com"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:253
+msgid "Suggest transfers"
+msgstr ""
+
+#: includes/Addons/class-addon-catalog.php:255
+msgid "Recommend moving stock from a location that has surplus."
+msgstr ""
+
+#: includes/Addons/class-addon-registry.php:116
+#: includes/Addons/class-addon-registry.php:187
+#: includes/Rest/class-addons-controller.php:114
+msgid "Unknown add-on."
+msgstr ""
+
+#. translators: %s: add-on name.
+#: includes/Addons/class-addon-registry.php:123
+#, php-format
+msgid "%s is coming soon."
+msgstr ""
+
+#. translators: %s: add-on name.
+#: includes/Addons/class-addon-registry.php:132
+#, php-format
+msgid "%s is part of the Pro plugin, which is not installed."
+msgstr ""
+
+#. translators: %s: add-on name.
+#: includes/Addons/class-addon-registry.php:141
+#, php-format
+msgid "%s requires an active Pro licence."
+msgstr ""
+
+#. translators: %s: the add-on that must be activated first.
+#: includes/Addons/class-addon-registry.php:154
+#, php-format
+msgid "Activate %s first."
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:28
+msgid "Post stock alerts into a Discord channel with a channel webhook."
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:33
+msgid "Channel webhook URL"
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:34
+msgid "Discord → Server settings → Integrations → Webhooks."
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:41
+#: includes/Addons/Modules/class-slack-addon.php:41
+msgid "Bot name"
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:42
+msgid "Overrides the webhook's own name. Leave empty for \"Low Stock Alert\"."
+msgstr ""
+
+#: includes/Addons/Modules/class-discord-addon.php:43
+#: includes/Addons/Modules/class-slack-addon.php:43
+#: includes/Admin/class-menu.php:92
+#: includes/Channels/class-discord-channel.php:65
+#: includes/Channels/class-slack-channel.php:38
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:37
+#: dev/components/AppHeader/index.js:125
+msgid "Low Stock Alert"
+msgstr ""
+
+#. translators: %s: comma-separated recipient list.
+#: includes/Addons/Modules/class-reports-addon.php:72
+#, php-format
+msgid "Report sent to %s."
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:83
+#: includes/Admin/class-menu.php:58
+msgid "Reports"
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:84
+msgid "How often the activity report goes out, and to whom."
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:89
+msgid "Frequency"
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:90
+msgid "A report covers exactly its own interval, so consecutive reports never overlap."
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:94
+msgid "Weekly"
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:98
+msgid "Daily"
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:106
+msgid "Send to"
+msgstr ""
+
+#: includes/Addons/Modules/class-reports-addon.php:107
+msgid "Comma-separated. Leave empty to use your configured alert recipients."
+msgstr ""
+
+#: includes/Addons/Modules/class-slack-addon.php:28
+msgid "Post stock alerts into a Slack channel with an incoming webhook."
+msgstr ""
+
+#: includes/Addons/Modules/class-slack-addon.php:33
+msgid "Incoming webhook URL"
+msgstr ""
+
+#: includes/Addons/Modules/class-slack-addon.php:34
+msgid "Slack → Apps → Incoming Webhooks. The channel is chosen when you create the webhook."
+msgstr ""
+
+#: includes/Addons/Modules/class-slack-addon.php:42
+msgid "Shown as the sender in Slack. Leave empty for \"Low Stock Alert\"."
+msgstr ""
+
+#: includes/Addons/Modules/class-webhooks-addon.php:28
+msgid "POST a JSON payload to any endpoint when an alert fires."
+msgstr ""
+
+#: includes/Addons/Modules/class-webhooks-addon.php:33
+msgid "Endpoint URL"
+msgstr ""
+
+#: includes/Addons/Modules/class-webhooks-addon.php:34
+msgid "Receives a POST with a JSON body. Must be https on a live store."
+msgstr ""
+
+#: includes/Addons/Modules/class-webhooks-addon.php:41
+msgid "Signing secret"
+msgstr ""
+
+#: includes/Addons/Modules/class-webhooks-addon.php:42
+msgid "Optional. When set, each request carries X-LSAW-Signature: sha256=… so your endpoint can verify the payload came from this store."
+msgstr ""
+
+#: includes/Admin/class-menu.php:33
+#: dev/components/AppHeader/index.js:31
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/class-menu.php:38
+#: includes/Domain/Rules/class-rule-post-type.php:78
+#: dev/components/AppHeader/index.js:35
+msgid "Alert Rules"
+msgstr ""
+
+#: includes/Admin/class-menu.php:43
+#: dev/components/AppHeader/index.js:45
+msgid "Notifications"
+msgstr ""
+
+#: includes/Admin/class-menu.php:48
+#: dev/components/AppHeader/index.js:50
+#: dev/pages/LogsPage/index.js:68
+msgid "Notification Logs"
+msgstr ""
+
+#: includes/Admin/class-menu.php:53
+#: dev/components/AppHeader/index.js:55
+msgid "Products"
+msgstr ""
+
+#: includes/Admin/class-menu.php:64
+#: dev/components/AppHeader/index.js:65
+msgid "Add-ons"
+msgstr ""
+
+#: includes/Admin/class-menu.php:69
+#: dev/components/AppHeader/index.js:70
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/class-menu.php:91
+msgid "Low Stock"
+msgstr ""
+
+#: includes/Channels/class-discord-channel.php:48
+#: includes/Channels/class-slack-channel.php:53
+#: templates/emails/low-stock-alert.php:57
+#: templates/emails/plain/low-stock-alert.php:36
+#: dev/pages/DashboardPage/index.js:164
+#: dev/pages/LogsPage/LogDetail.js:44
+#: dev/pages/NotificationsPage/index.js:458
+#: dev/pages/ProductsPage/index.js:156
+msgid "SKU"
+msgstr ""
+
+#: includes/Channels/class-discord-channel.php:49
+#: includes/Channels/class-slack-channel.php:54
+#: dev/pages/DashboardPage/index.js:165
+#: dev/pages/LogsPage/LogDetail.js:82
+#: dev/pages/NotificationsPage/index.js:466
+#: dev/pages/ProductsPage/index.js:100
+#: dev/pages/ProductsPage/index.js:157
+msgid "Stock"
+msgstr ""
+
+#: includes/Channels/class-discord-channel.php:50
+#: includes/Channels/class-slack-channel.php:55
+#: templates/emails/low-stock-alert.php:66
+#: templates/emails/plain/low-stock-alert.php:40
+#: dev/pages/DashboardPage/index.js:166
+#: dev/pages/LogsPage/LogDetail.js:53
+#: dev/pages/NotificationsPage/index.js:472
+#: dev/pages/ProductsPage/index.js:102
+#: dev/pages/ProductsPage/index.js:158
+msgid "Threshold"
+msgstr ""
+
+#: includes/Channels/class-discord-channel.php:51
+#: includes/Channels/class-slack-channel.php:56
+#: dev/pages/LogsPage/index.js:86
+#: dev/pages/LogsPage/index.js:128
+#: dev/pages/LogsPage/LogDetail.js:47
+#: dev/pages/RulesPage/index.js:197
+msgid "Rule"
+msgstr ""
+
+#: includes/Channels/class-email-channel.php:27
+#: dev/pages/NotificationsPage/index.js:225
+#: dev/pages/RuleEditPage/index.js:295
+#: dev/pages/RuleEditPage/index.js:991
+#: dev/pages/SettingsPage/index.js:232
+#: dev/pages/SettingsPage/index.js:237
+msgid "Email"
+msgstr ""
+
+#. translators: %s: the offending recipient.
+#. translators: %s: the offending email address.
+#: includes/Channels/class-email-channel.php:47
+#: includes/Support/class-sanitizer.php:73
+#, php-format
+msgid "\"%s\" is not a valid email address."
+msgstr ""
+
+#: includes/Channels/class-email-channel.php:58
+msgid "The WooCommerce mailer is not available."
+msgstr ""
+
+#: includes/Channels/class-email-channel.php:70
+#: includes/Channels/class-email-channel.php:98
+msgid "The low-stock email is turned off in WooCommerce → Settings → Emails."
+msgstr ""
+
+#. translators: %s: the error reported by WordPress or the mail server.
+#: includes/Channels/class-email-channel.php:142
+#, php-format
+msgid "The email could not be sent: %s"
+msgstr ""
+
+#. translators: %s: channel name.
+#: includes/Channels/class-outbound-webhook-channel.php:96
+#, php-format
+msgid "%s has no destination URL set."
+msgstr ""
+
+#. translators: 1: channel name, 2: HTTP status code, 3: response body excerpt.
+#: includes/Channels/class-outbound-webhook-channel.php:124
+#, php-format
+msgid "%1$s returned HTTP %2$d: %3$s"
+msgstr ""
+
+#: includes/class-plugin.php:226
+#: includes/Domain/Alerts/class-alert-context.php:102
+#: dev/pages/NotificationsPage/index.js:50
+msgid "Global fallback"
+msgstr ""
+
+#: includes/class-plugin.php:227
+msgid "Applies when nothing else matches."
+msgstr ""
+
+#: includes/class-plugin.php:259
+msgid "Low Stock Alert:"
+msgstr ""
+
+#: includes/class-plugin.php:260
+msgid "This plugin requires WooCommerce to be installed and activated."
+msgstr ""
+
+#: includes/Domain/Alerts/class-alert-context.php:116
+#: dev/pages/DashboardPage/index.js:52
+#: dev/pages/NotificationsPage/index.js:49
+#: dev/utils/helper.js:139
+msgid "Low stock"
+msgstr ""
+
+#: includes/Domain/Alerts/class-alert-context.php:119
+#: dev/utils/helper.js:142
+msgid "Backorder"
+msgstr ""
+
+#: includes/Domain/Alerts/class-alert-context.php:122
+#: dev/utils/helper.js:144
+msgid "Stock alert"
+msgstr ""
+
+#. translators: %s: rule name.
+#: includes/Domain/Alerts/class-dispatcher.php:196
+#, php-format
+msgid "Stock alert summary: %s"
+msgstr ""
+
+#. translators: 1: alert type, 2: stock, 3: threshold.
+#: includes/Domain/Alerts/class-dispatcher.php:208
+#, php-format
+msgid "%1$s (stock %2$d, threshold %3$d)"
+msgstr ""
+
+#: includes/Domain/Alerts/class-dispatcher.php:234
+msgid "WordPress could not send the summary email."
+msgstr ""
+
+#: includes/Domain/Rules/class-rule-post-type.php:79
+#: dev/components/AppHeader/index.js:40
+msgid "Alert Rule"
+msgstr ""
+
+#: includes/Domain/Rules/class-rule-repository.php:209
+msgid "The free version supports one alert rule. Upgrade to Pro for unlimited rules."
+msgstr ""
+
+#: includes/Domain/Rules/class-rule-repository.php:225
+#: includes/Domain/Rules/class-rule-repository.php:276
+msgid "A rule needs a name."
+msgstr ""
+
+#: includes/Domain/Rules/class-rule-repository.php:260
+#: includes/Rest/class-rules-controller.php:179
+#: includes/Rest/class-rules-controller.php:225
+msgid "Rule not found."
+msgstr ""
+
+#: includes/Domain/Rules/class-rule-repository.php:434
+msgid "Scoping by tag or variation is part of the Pro version."
+msgstr ""
+
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:38
+msgid "Sent to configured recipients when a product stock level crosses the low-stock or out-of-stock threshold."
+msgstr ""
+
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:161
+msgid "{alert_type}: {product_name}"
+msgstr ""
+
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:166
+msgid "Out of stock alert"
+msgstr ""
+
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:168
+msgid "Backorder alert"
+msgstr ""
+
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:173
+#: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:183
+msgid "Low stock alert"
+msgstr ""
+
+#: includes/Reports/class-report-sender.php:113
+msgid "The report has nowhere to go — add an address in the add-on settings."
+msgstr ""
+
+#. translators: 1: site name, 2: number of days covered.
+#: includes/Reports/class-report-sender.php:122
+#, php-format
+msgid "%1$s — stock alert report (last %2$d day)"
+msgid_plural "%1$s — stock alert report (last %2$d days)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Reports/class-report-sender.php:138
+msgid "Stock alert report"
+msgstr ""
+
+#: includes/Reports/class-report-sender.php:158
+msgid "WordPress could not send the report."
+msgstr ""
+
+#. translators: %d: number of days covered.
+#: includes/Reports/class-report-sender.php:184
+#, php-format
+msgid "Activity over the last %d day."
+msgid_plural "Activity over the last %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of notifications attempted.
+#: includes/Reports/class-report-sender.php:191
+#, php-format
+msgid "Notifications attempted: %d"
+msgstr ""
+
+#. translators: %d: number delivered.
+#: includes/Reports/class-report-sender.php:193
+#, php-format
+msgid "Delivered: %d"
+msgstr ""
+
+#. translators: %d: number failed.
+#: includes/Reports/class-report-sender.php:195
+#, php-format
+msgid "Failed: %d"
+msgstr ""
+
+#: includes/Reports/class-report-sender.php:201
+msgid "Most alerted products"
+msgstr ""
+
+#. translators: %d: number of alerts.
+#: includes/Reports/class-report-sender.php:207
+#, php-format
+msgid "%d alert"
+msgid_plural "%d alerts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Reports/class-report-sender.php:215
+msgid "No alerts were sent in this period — nothing crossed its threshold."
+msgstr ""
+
+#: includes/Rest/class-addons-controller.php:121
+msgid "Activate this add-on before testing it."
+msgstr ""
+
+#: includes/Rest/class-addons-controller.php:141
+msgid "This add-on does not provide a delivery channel to test."
+msgstr ""
+
+#: includes/Rest/class-addons-controller.php:150
+msgid "This channel is not configured yet — fill in its settings first."
+msgstr ""
+
+#: includes/Rest/class-addons-controller.php:161
+msgid "A test needs at least one product in the store."
+msgstr ""
+
+#: includes/Rest/class-addons-controller.php:176
+msgid "Test message delivered."
+msgstr ""
+
+#: includes/Rest/class-rest-controller.php:52
+msgid "You are not allowed to manage stock alerts."
+msgstr ""
+
+#: includes/Rest/class-rest-controller.php:72
+msgid "This feature is part of the Pro version."
+msgstr ""
+
+#: includes/Rest/class-roles-controller.php:106
+msgid "That is not a valid email address."
+msgstr ""
+
+#: includes/Rest/class-roles-controller.php:116
+msgid "A test alert needs at least one product in the store."
+msgstr ""
+
+#: includes/Rest/class-roles-controller.php:123
+msgid "The email channel is unavailable."
+msgstr ""
+
+#: includes/Rest/class-settings-controller.php:142
+msgid "The free version supports two recipients. Upgrade to Pro for unlimited recipients."
+msgstr ""
+
+#: includes/Rest/class-settings-controller.php:156
+msgid "The default threshold must be zero or more."
+msgstr ""
+
+#: includes/Rest/class-settings-controller.php:177
+msgid "The \"from\" address is not a valid email address."
+msgstr ""
+
+#: includes/Rest/class-settings-controller.php:230
+msgid "That add-on is not active."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:28
+msgid "The following product has dropped to or below its low-stock threshold."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:29
+msgid "The following product is now out of stock."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:30
+msgid "The following product is back in stock."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:31
+msgid "The following product is now on backorder."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:38
+msgid "A product has reached a stock level that needs your attention."
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:52
+#: templates/emails/plain/low-stock-alert.php:33
+#: dev/pages/DashboardPage/index.js:163
+#: dev/pages/LogsPage/index.js:84
+#: dev/pages/LogsPage/index.js:127
+#: dev/pages/LogsPage/LogDetail.js:41
+#: dev/pages/ProductsPage/index.js:98
+#: dev/pages/ProductsPage/index.js:155
+msgid "Product"
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:62
+#: templates/emails/plain/low-stock-alert.php:39
+msgid "Stock remaining"
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:70
+#: templates/emails/plain/low-stock-alert.php:41
+#: dev/pages/DashboardPage/index.js:169
+#: dev/pages/DashboardPage/index.js:442
+#: dev/pages/LogsPage/index.js:91
+#: dev/pages/LogsPage/index.js:132
+#: dev/pages/LogsPage/index.js:154
+#: dev/pages/RulesPage/index.js:205
+#: dev/pages/RulesPage/index.js:261
+msgid "Status"
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:75
+#: templates/emails/plain/low-stock-alert.php:44
+msgid "Triggered by rule"
+msgstr ""
+
+#: templates/emails/low-stock-alert.php:84
+#: templates/emails/plain/low-stock-alert.php:48
+#: dev/pages/LogsPage/LogDetail.js:148
+#: dev/pages/NotificationsPage/index.js:479
+msgid "Edit product stock"
+msgstr ""
+
+#: dev/components/AddonBadge/index.js:14
+msgid "Addon"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:75
+msgid "What’s New"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:80
+#: dev/components/AppHeader/index.js:252
+#: dev/components/LockedPanel/index.js:60
+#: dev/pages/AddonsPage/index.js:361
+#: dev/pages/RuleEditPage/index.js:320
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:132
+msgid "Breadcrumb"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:179
+#: dev/components/AppHeader/index.js:183
+msgid "Documentation"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:192
+#: dev/components/AppHeader/index.js:196
+#: dev/pages/PricingPage/index.js:1176
+msgid "Support"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:205
+msgid "Switch to light theme"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:209
+msgid "Switch to dark theme"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:239
+msgid "License active"
+msgstr ""
+
+#: dev/components/AppHeader/index.js:240
+#: dev/components/LicensePanel/index.js:119
+#: dev/pages/PricingPage/index.js:629
+msgid "Activate license"
+msgstr ""
+
+#: dev/components/ConfirmDialog/index.js:16
+#: dev/pages/RulesPage/index.js:457
+msgid "Delete"
+msgstr ""
+
+#: dev/components/ConfirmDialog/index.js:17
+#: dev/pages/ProductsPage/index.js:314
+#: dev/pages/RuleEditPage/index.js:1316
+msgid "Cancel"
+msgstr ""
+
+#: dev/components/ConfirmDialog/index.js:80
+msgid "Deleting…"
+msgstr ""
+
+#: dev/components/DataTable/index.js:54
+msgid "Couldn’t load this list"
+msgstr ""
+
+#: dev/components/DataTable/index.js:58
+msgid "The request failed. Your alerts are still being recorded."
+msgstr ""
+
+#: dev/components/DataTable/index.js:66
+#: dev/pages/DashboardPage/index.js:294
+msgid "Try again"
+msgstr ""
+
+#: dev/components/DataTable/index.js:78
+msgid "Nothing to show yet"
+msgstr ""
+
+#: dev/components/Drawer/index.js:102
+#: dev/components/RolePicker/index.js:165
+#: dev/pages/PricingPage/index.js:612
+#: dev/pages/PricingPage/index.js:621
+msgid "Close"
+msgstr ""
+
+#: dev/components/Formik/RequiredMark/index.js:15
+msgid "required"
+msgstr ""
+
+#: dev/components/Formik/RequiredMark/index.js:16
+msgid "Required"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:34
+#: dev/pages/SettingsPage/index.js:492
+msgid "License"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:49
+#: dev/pages/AddonsPage/index.js:55
+#: dev/pages/AddonsPage/index.js:298
+msgid "Active"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:50
+#: dev/pages/AddonsPage/index.js:56
+#: dev/pages/AddonsPage/index.js:302
+msgid "Inactive"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:57
+msgid "Key"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:61
+msgid "Plan"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:65
+msgid "Expires"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:68
+#: dev/pages/RulesPage/index.js:419
+msgid "Never"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:71
+msgid "Sites"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:83
+msgid "Manage license and billing"
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:93
+msgid "A site administrator can manage this license from the Account page."
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:104
+msgid "Activate the license key from your purchase email to unlock Pro features, automatic updates and priority support."
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:108
+msgid "After buying Pro, a site administrator installs the Pro plugin from the purchase email and activates its license key here."
+msgstr ""
+
+#: dev/components/LicensePanel/index.js:137
+msgid "See plans and pricing"
+msgstr ""
+
+#: dev/components/Notification/index.js:75
+msgid "Dismiss"
+msgstr ""
+
+#. translators: 1: first row, 2: last row, 3: total rows.
+#: dev/components/Pagination/index.js:51
+#, js-format
+msgid "Showing %1$d–%2$d of %3$d"
+msgstr ""
+
+#: dev/components/Pagination/index.js:63
+msgctxt "table footer"
+msgid "Per page"
+msgstr ""
+
+#: dev/components/Pagination/index.js:82
+msgid "Pagination"
+msgstr ""
+
+#: dev/components/Pagination/index.js:86
+msgid "Previous page"
+msgstr ""
+
+#. translators: %d: page number.
+#: dev/components/Pagination/index.js:105
+#, js-format
+msgid "Page %d"
+msgstr ""
+
+#: dev/components/Pagination/index.js:124
+msgid "Next page"
+msgstr ""
+
+#: dev/components/ProBadge/index.js:19
+#: dev/pages/AddonsPage/index.js:54
+#: dev/pages/PricingPage/index.js:1071
+msgid "Pro"
+msgstr ""
+
+#. translators: %d: number of users in the role.
+#: dev/components/RolePicker/index.js:132
+#: dev/pages/NotificationsPage/index.js:198
+#, js-format
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/components/RolePicker/index.js:149
+msgid "Add a role"
+msgstr ""
+
+#: dev/components/RolePicker/index.js:157
+msgid "Search roles…"
+msgstr ""
+
+#: dev/components/RolePicker/index.js:158
+msgid "Search roles"
+msgstr ""
+
+#: dev/components/RolePicker/index.js:176
+msgid "No role matches that search."
+msgstr ""
+
+#: dev/components/RolePicker/index.js:180
+msgid "Every available role is already notified."
+msgstr ""
+
+#. translators: %d: number of roles with no users.
+#: dev/components/RolePicker/index.js:195
+#, js-format
+msgid "%d role with no users"
+msgid_plural "%d roles with no users"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of roles available on Pro.
+#: dev/components/RolePicker/index.js:218
+#, js-format
+msgid "Notify %d more role with Pro"
+msgid_plural "Notify %d more roles with Pro"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/components/RolePicker/index.js:229
+msgid "Upgrade"
+msgstr ""
+
+#. translators: 1: roles shown, 2: roles matching.
+#: dev/components/RolePicker/index.js:240
+#, js-format
+msgid "Showing %1$d of %2$d — keep typing to narrow."
+msgstr ""
+
+#. translators: %s: item name.
+#: dev/components/ScopePicker/index.js:164
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#: dev/components/ScopePicker/index.js:180
+msgid "Type at least 2 letters to search…"
+msgstr ""
+
+#: dev/components/ScopePicker/index.js:206
+msgid "Searching…"
+msgstr ""
+
+#: dev/components/ScopePicker/index.js:207
+msgid "Nothing found."
+msgstr ""
+
+#: dev/components/Toolbar/index.js:35
+msgid "Search"
+msgstr ""
+
+#: dev/components/Toolbar/index.js:54
+msgid "Clear search"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:53
+#: dev/pages/PricingPage/index.js:1061
+msgid "Free"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:109
+#: dev/pages/PricingPage/index.js:263
+msgid "Coming soon"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:120
+msgid "Requires Pro · preview its settings in Settings"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:124
+msgid "Requires Pro"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:143
+msgid "Ships with the Pro plugin — not installed"
+msgstr ""
+
+#. translators: %s: the add-on that must be activated first.
+#: dev/pages/AddonsPage/index.js:155
+#, js-format
+msgid "Activate %s first"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:163
+msgid "Active · configuration in Settings"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:170
+msgid "Not active"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:211
+msgid "Search add-ons…"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:225
+msgid "No add-ons available yet"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:229
+msgid "No add-ons match"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:233
+msgid "Add-ons ship with the Pro plugin. Once it is installed, its modules appear here."
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:237
+msgid "Try a different search term or filter."
+msgstr ""
+
+#. translators: %s: add-on name.
+#: dev/pages/AddonsPage/index.js:342
+#, js-format
+msgid "Activate %s"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:373
+msgid "Configure"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:393
+msgid "Working…"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:167
+#: dev/pages/DashboardPage/index.js:408
+#: dev/pages/LogsPage/index.js:189
+#: dev/pages/LogsPage/LogDetail.js:62
+msgid "Alert type"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:168
+#: dev/pages/LogsPage/index.js:82
+#: dev/pages/LogsPage/index.js:126
+msgid "Date"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:177
+msgid "Low stock products"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:179
+msgid "currently below threshold"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:188
+msgid "need reorder now"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:192
+msgid "Alerts triggered"
+msgstr ""
+
+#. translators: %d: number of days in the selected range.
+#: dev/pages/DashboardPage/index.js:196
+#, js-format
+msgid "last %d day"
+msgid_plural "last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/DashboardPage/index.js:207
+msgid "Notifications sent"
+msgstr ""
+
+#. translators: %d: number of failed deliveries.
+#: dev/pages/DashboardPage/index.js:213
+#, js-format
+msgid "%d failed delivery"
+msgid_plural "%d failed deliveries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/DashboardPage/index.js:221
+msgid "no failures"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:230
+msgid "Stock Alert Overview"
+msgstr ""
+
+#. translators: %d: number of days.
+#: dev/pages/DashboardPage/index.js:252
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/DashboardPage/index.js:265
+msgid "Alerts by type over the selected range."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:280
+msgid "Couldn’t load the chart"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:287
+msgid "Your alerts are still being recorded."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:310
+msgid "No alerts in this range"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:314
+msgid "The chart fills in as products cross their thresholds. Try a longer range, or check that a rule is enabled."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:319
+msgid "Review alert rules"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:331
+msgid "Top Alert Products"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:334
+msgid "Most alerts triggered in this range."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:369
+msgid "Nothing yet — this fills in as alerts are sent."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:381
+msgid "Recent Alerts"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:388
+msgid "View notification logs"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:401
+#: dev/pages/ProductsPage/index.js:192
+msgid "Search product or SKU…"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:419
+#: dev/pages/LogsPage/index.js:197
+msgid "All alert types"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:452
+#: dev/pages/LogsPage/index.js:162
+#: dev/pages/RulesPage/index.js:269
+msgid "All statuses"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:482
+msgid "No alerts yet"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:486
+msgid "Alerts appear here as soon as a product crosses a rule’s threshold."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:491
+msgid "Create your first rule"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:539
+msgid "Notification logs are a Pro feature"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:543
+msgid "Pro records every notification with its delivery status, so you can see what was sent, to whom, and what failed."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:548
+msgid "See what Pro adds"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:561
+#: dev/pages/LogsPage/index.js:362
+msgid "Notification detail"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:69
+msgid "Pro records every notification it attempts — product, rule, channel, recipient and delivery status — so you can prove an alert went out, see the provider’s error when one fails, and retry it."
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:73
+msgid "Includes CSV export of any filtered view."
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:88
+#: dev/pages/LogsPage/index.js:129
+#: dev/pages/LogsPage/index.js:171
+#: dev/pages/LogsPage/LogDetail.js:59
+#: dev/pages/RuleEditPage/index.js:1383
+msgid "Channel"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:130
+#: dev/pages/LogsPage/LogDetail.js:56
+#: dev/pages/RuleEditPage/index.js:1008
+msgid "Recipient"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:131
+#: dev/pages/LogsPage/LogDetail.js:65
+msgid "Trigger"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:135
+#: dev/pages/RulesPage/index.js:208
+msgid "Actions"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:147
+msgid "Search product, rule or recipient…"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:179
+msgid "All channels"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:221
+msgid "From date"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:233
+msgid "To date"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:248
+msgid "Export CSV"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:249
+msgid "Exporting…"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:264
+msgid "No notifications match"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:268
+msgid "Try a wider date range, or clear the filters to see everything that has been sent."
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:278
+msgid "Clear filters"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:330
+msgid "Retry"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:342
+msgid "View"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:50
+msgid "Stock at send time"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:75
+msgid "Notification content"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:84
+msgid "threshold"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:93
+msgid "Delivery failed"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:97
+msgid "The provider gave no reason."
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:110
+msgid "Retrying records a new entry. This one keeps its original result, because a log entry always says what happened at the time."
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:117
+msgid "Retry notification"
+msgstr ""
+
+#: dev/pages/LogsPage/LogDetail.js:121
+msgid "Retrying…"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:45
+msgid "Running Shoes — Size 9"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:167
+msgid "Recipients by role"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:170
+msgid "Alerts follow roles, so new staff are covered automatically."
+msgstr ""
+
+#. translators: %d: how many of the role's users are alerted.
+#: dev/pages/NotificationsPage/index.js:209
+#, js-format
+msgid "· only the first %d are alerted"
+msgstr ""
+
+#. translators: %s: role name.
+#: dev/pages/NotificationsPage/index.js:237
+#, js-format
+msgid "Stop notifying %s"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:258
+msgid "No roles selected. Alerts go only to your extra recipients."
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:262
+msgid "No roles selected."
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:273
+msgid "Add role"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:298
+msgid "Nothing is configured yet, so alerts fall back to your site admin email."
+msgstr ""
+
+#. translators: %d: number of people alerted.
+#: dev/pages/NotificationsPage/index.js:304
+#, js-format
+msgid "These settings reach %d person."
+msgid_plural "These settings reach %d people."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/NotificationsPage/index.js:325
+#: dev/pages/PricingPage/index.js:229
+msgid "Extra recipients"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:328
+msgid "Anyone outside a WordPress role — a supplier, a shared inbox."
+msgstr ""
+
+#. translators: %d: number of recipients.
+#: dev/pages/NotificationsPage/index.js:337
+#, js-format
+msgid "%d recipient · unlimited on Pro"
+msgid_plural "%d recipients · unlimited on Pro"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: recipients used, 2: the free limit.
+#: dev/pages/NotificationsPage/index.js:347
+#, js-format
+msgid "%1$d of %2$d used on Free — Pro removes the limit"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:366
+msgid "Recipient email"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:388
+#: dev/pages/RuleEditPage/index.js:1092
+msgid "Remove recipient"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:411
+#: dev/pages/RuleEditPage/index.js:1112
+msgid "Add recipient"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:423
+#: dev/pages/RuleEditPage/index.js:1329
+#: dev/pages/SettingsPage/index.js:102
+#: dev/pages/SettingsPage/index.js:730
+msgid "Saving…"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:432
+msgid "Email preview"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:435
+msgid "Inherits your store’s WooCommerce email branding."
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:491
+msgid "Send test email"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:492
+#: dev/pages/ReportsPage/index.js:119
+msgid "Sending…"
+msgstr ""
+
+#: dev/pages/NotificationsPage/index.js:497
+msgid "Sends to your own account, and records the attempt in the logs."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:57
+msgid "Single site"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:58
+msgid "One store. Everything in Pro, nothing held back."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:68
+msgid "Growth"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:69
+msgid "For a brand running a few storefronts or a staging copy."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:79
+msgid "Agency"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:80
+msgid "Put it on every client store you look after."
+msgstr ""
+
+#. translators: %d: number of sites.
+#: dev/pages/PricingPage/index.js:92
+#, js-format
+msgid "%d site"
+msgid_plural "%d sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/PricingPage/index.js:97
+msgid "Unlimited alert rules, priority-ordered"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:98
+msgid "Unlimited recipients and per-rule routing"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:99
+msgid "Per-product thresholds and muting"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:100
+msgid "Notification logs with retry and CSV export"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:101
+msgid "Twilio SMS and Custom Webhook Events add-ons"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:102
+msgid "Updates and priority support"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:109
+msgid "Free: 1 rule"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:110
+msgid "One rule for your entire catalogue"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:111
+msgid "A threshold of five makes sense for a pallet of mugs and is far too late for the product that carries your month. Free gives you exactly one rule, so one of those two is always wrong."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:115
+msgid "Unlimited rules, ordered by priority. The first match wins."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:119
+#: dev/pages/PricingPage/index.js:136
+#: dev/pages/PricingPage/index.js:150
+#: dev/pages/PricingPage/index.js:164
+#: dev/pages/PricingPage/index.js:198
+msgid "With Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:123
+msgid "Free: 2 extra emails"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:124
+msgid "Two people on the email, and one of them is on leave"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:128
+msgid "The alert fires perfectly and lands in an inbox nobody opens until Monday. By then the listing has been out of stock all weekend."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:132
+msgid "Unlimited recipients, any role, and a different list per rule."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:140
+msgid "Free: no SMS"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:141
+msgid "You find out from a customer"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:142
+msgid "Email is the wrong channel for the item that just hit zero on your best-selling size. The person who can reorder it has a phone in their pocket, not an inbox open."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:146
+msgid "The Twilio SMS add-on texts whoever is on shift the moment stock hits zero."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:154
+msgid "Free: no log"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:155
+msgid "No record of what was ever sent"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:156
+msgid "Something went out of stock quietly and nobody can say whether an alert fired, to whom, or whether it bounced. You are debugging your inventory from memory."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:160
+msgid "Every delivery logged with product, rule, channel and status. Retry or export it."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:168
+msgid "Free: 1 location"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:169
+msgid "Stock per location lives in a spreadsheet"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:173
+msgid "The warehouse is empty while the shop still shows twelve, so the order you accept today becomes the apology you write tomorrow."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:177
+msgid "A Multi-warehouse add-on that tracks each location and suggests the transfer."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:181
+msgid "Coming soon to Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:185
+msgid "Free: shared rule"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:186
+msgid "Every stockout is a sale somebody else made"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:190
+msgid "You already paid for the traffic, the listing and the ad that brought them to the page. The only thing missing was knowing in time."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:194
+msgid "Separate rules and recipients for the products you cannot afford to miss."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:205
+msgid "Rules and alerts"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:208
+msgid "Alert rules"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:209
+msgid "1 global fallback"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:210
+msgid "Unlimited, priority-ordered"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:212
+msgid "Email alerts"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:214
+#: dev/pages/ProductsPage/index.js:83
+msgid "Per-product thresholds"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:219
+msgid "Scope by tag or variation"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:226
+#: dev/pages/RuleEditPage/index.js:941
+#: dev/pages/RuleEditPage/index.js:1389
+#: dev/pages/RulesPage/index.js:200
+msgid "Recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:230
+msgid "Up to 2"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:231
+msgid "Unlimited"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:233
+msgid "Per-rule recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:235
+msgid "Role routing"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:236
+msgid "Admin + Shop Manager"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:237
+msgid "Any role, including custom"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:242
+msgid "Channels and add-ons"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:245
+msgid "Slack, Discord and Webhooks"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:250
+msgid "Reports & Analytics add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:254
+msgid "Twilio SMS add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:256
+msgid "Custom Webhook Events add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:261
+msgid "Multi-warehouse add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:268
+msgid "Logs and support"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:270
+msgid "Notification logs"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:271
+msgid "CSV export of logs"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:272
+msgid "Priority support"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:280
+msgid "What happens to my current setup if I upgrade?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:284
+msgid "Nothing moves. Pro activates on top of the free plugin — your rule, recipients, thresholds and settings stay exactly where they are, and the limits simply lift."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:290
+msgid "Do I lose anything if I stop renewing?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:291
+msgid "Your site keeps working. A lapsed licence stops updates and support, not the plugin — and your rules and logs are yours either way."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:297
+msgid "Is the free version going away?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:298
+msgid "No. Email alerts, one rule, and the Slack, Discord, Webhooks and Reports add-ons stay free. Pro is for stores that have outgrown one rule, not a toll gate on the basics."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:304
+msgid "How long does setup take after I buy?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:305
+msgid "Install the Pro plugin, paste your key into Settings → License, and every locked panel you have already seen becomes live. There is no migration and no re-entering what you built on free."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:311
+msgid "Can I move the licence to another site?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:315
+msgid "Yes. Deactivate it on the old site and activate it on the new one — the seat is freed immediately, which is what makes the Agency tier practical for client work."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:467
+msgid "One stockout costs you"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: dev/pages/PricingPage/index.js:473
+#, js-format
+msgid "%s lost orders, from one product running out once."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:483
+msgid "Try it with your best seller’s numbers:"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:491
+msgid "Average order value"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:501
+msgid "Orders per day for that product"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:509
+msgid "orders"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:513
+msgid "Days until you notice and restock"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:521
+msgid "days"
+msgstr ""
+
+#. translators: 1: plan name, 2: price, 3: number of orders.
+#: dev/pages/PricingPage/index.js:530
+#, js-format
+msgid "The %1$s licence costs %2$s. It pays for itself after %3$d saved order."
+msgid_plural "The %1$s licence costs %2$s. It pays for itself after %3$d saved orders."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plan name, 2: price.
+#: dev/pages/PricingPage/index.js:542
+#, js-format
+msgid "The %1$s licence costs %2$s. Set that against the figure above."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:596
+msgid "Activate Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:600
+msgid "Enter the licence key from your purchase email on the activation screen."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:604
+msgid "Install the Pro plugin from your purchase email first. Its activation screen then asks for the licence key. A site administrator has to do both."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:652
+msgid "Included"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:653
+msgid "Not included"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:679
+msgid "once"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:680
+msgid "/ year"
+msgstr ""
+
+#. translators: %s: plan name.
+#: dev/pages/PricingPage/index.js:686
+#, js-format
+msgid "Get %s"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:719
+msgid "Low Stock Alert Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:722
+msgid "Restock in time."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:724
+msgid "Stop losing sales."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:728
+msgid "Give every product its own alert rule, and get it to the right person before the shelf is empty."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:736
+msgid "Unlimited rules and recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:743
+msgid "SMS alerts with the Twilio add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:750
+msgid "A log of every alert, with retry"
+msgstr ""
+
+#. translators: 1: price, 2: billing period.
+#: dev/pages/PricingPage/index.js:762
+#, js-format
+msgid "Get Pro for %1$s %2$s"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:774
+msgid "Compare plans"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:784
+#: dev/pages/PricingPage/index.js:1282
+msgid "14-day money back"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:788
+msgid "Keeps your current setup"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:800
+msgid "I already have a key"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:819
+msgid "Pick a licence"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:820
+msgid "Every tier is the same Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:825
+msgid "The only difference is how many sites it covers."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:833
+#: dev/pages/PricingPage/index.js:837
+msgid "How many sites?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:848
+msgid "Billing cycle"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:855
+msgid "Yearly"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:859
+msgid "Lifetime"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:889
+msgid "Your pick"
+msgstr ""
+
+#. translators: %s: price per site.
+#: dev/pages/PricingPage/index.js:917
+#, js-format
+msgid "%s per site"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:923
+msgid "All Pro features"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:930
+msgid "Lowest per site"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:946
+msgid "Pay once. No renewal."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:950
+msgid "Renews yearly. Cancel whenever you like."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:962
+msgid "Only a site administrator can buy Pro from this screen."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:971
+msgid "Included in every tier"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:990
+msgid "Where Free runs out"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:991
+msgid "What the free version is costing you"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:996
+msgid "Where the free limits start to matter as a store grows."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1044
+msgid "Line by line"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1045
+msgid "Free against Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1047
+msgid "Where Free does a smaller version of something, it says so rather than showing a cross."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1057
+msgid "Capability"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1064
+msgid "Current plan"
+msgstr ""
+
+#. translators: 1: price, 2: billing period.
+#: dev/pages/PricingPage/index.js:1075
+#, js-format
+msgid "from %1$s %2$s"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1114
+#: dev/pages/PricingPage/index.js:1204
+msgid "Choose a plan"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1133
+msgid "Before you decide"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1134
+msgid "Questions people ask first"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1153
+msgid "Still deciding?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1156
+msgid "Read how Pro works in the docs, or ask the team that builds the plugin."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1168
+msgid "Docs"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1190
+msgid "The next stockout is already on its way"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1196
+msgid "Decide once, and the rules, the recipients and the logs are in place for every one after it. If it is not what you expected, the first fourteen days are on us."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1214
+msgid "Enter a licence key"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1227
+msgid "Low stock: Oat milk 1L"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1233
+msgid "4 left · Shop Manager"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1241
+msgid "Out of stock: Cold brew"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1247
+msgid "Posted to #stock-room"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1255
+msgid "Restocked: Cold brew"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1261
+msgid "Alert closed · 24 units in"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:47
+msgid "Select all products on this page"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:84
+msgid "On Free every product uses the global threshold. Pro lets you set a threshold per product, mute products you no longer restock, and bulk-edit thresholds from one table."
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:88
+msgid "Thresholds are stored in WooCommerce’s own field, so they also show on the product edit screen."
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:104
+#: dev/pages/ProductsPage/index.js:160
+msgid "State"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:130
+#: dev/pages/ProductsPage/index.js:400
+msgid "Rule default"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:159
+msgid "Matched rule"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:161
+#: dev/pages/ProductsPage/index.js:283
+msgid "Watching"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:199
+msgid "Stock state"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:207
+msgid "All stock states"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:236
+msgid "Done"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:237
+msgid "Bulk edit thresholds"
+msgstr ""
+
+#. translators: %d: number of selected products.
+#: dev/pages/ProductsPage/index.js:248
+#, js-format
+msgid "%d product selected"
+msgid_plural "%d products selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/ProductsPage/index.js:263
+msgid "Set threshold"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:297
+msgid "Leave unchanged"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:303
+msgid "Watch"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:306
+msgid "Mute"
+msgstr ""
+
+#. translators: %d: number of selected products.
+#: dev/pages/ProductsPage/index.js:321
+#, js-format
+msgid "Apply to %d"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:324
+msgid "Applying…"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:337
+msgid "A blank threshold inherits the rule that matches the product. Values here override it for that product only, and are stored in WooCommerce’s own low-stock field — so they also appear on the product edit screen."
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:352
+msgid "No products match"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:356
+msgid "Only products that manage stock appear here. Try clearing the filters."
+msgstr ""
+
+#. translators: %s: product name.
+#: dev/pages/ProductsPage/index.js:379
+#, js-format
+msgid "Select %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: dev/pages/ProductsPage/index.js:406
+#, js-format
+msgid "Threshold for %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: dev/pages/ProductsPage/index.js:440
+#, js-format
+msgid "Watch %s"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:469
+msgid "Select all on this page"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:43
+msgid "Reports aren’t available yet"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:49
+msgid "Scheduled stock reports and alert trends come from the Reports & Analytics add-on. Activate it to see this screen."
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:56
+msgid "Go to Add-ons"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:87
+msgid "Scheduled reports are on"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:96
+msgid "Schedule set in the add-on’s settings."
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:102
+msgid "your alert recipients"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:111
+msgid "Report settings"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:118
+msgid "Send now"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:129
+msgid "Stock trend"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:132
+msgid "live data"
+msgstr ""
+
+#: dev/pages/ReportsPage/index.js:136
+msgid "Total alerts per bucket over the selected range."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:31
+#: dev/pages/RulesPage/index.js:100
+#: dev/pages/RulesPage/index.js:301
+msgid "All products"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:32
+msgid "Store-wide fallback"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:36
+#: dev/pages/RulesPage/index.js:308
+msgid "Selected products"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:37
+msgid "Hand-pick SKUs"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:41
+#: dev/pages/RulesPage/index.js:74
+#: dev/pages/RulesPage/index.js:315
+msgid "Categories"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:42
+msgid "By product category"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:46
+#: dev/pages/RulesPage/index.js:82
+#: dev/pages/RulesPage/index.js:319
+msgid "Tags"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:47
+msgid "By product tag"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:52
+#: dev/pages/RulesPage/index.js:98
+#: dev/pages/RulesPage/index.js:323
+msgid "Variations"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:53
+msgid "Per variation stock"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:68
+msgid "Stock quantity"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:73
+msgid "Price"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:78
+msgid "Stock status"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:83
+msgid "Product category"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:88
+msgid "Product tag"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:94
+msgid "is less than"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:95
+msgid "is at or below"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:96
+msgid "is greater than"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:97
+msgid "is at or above"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:98
+msgid "equals"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:102
+msgid "is"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:103
+msgid "is not"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:122
+msgid "or"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:123
+msgid "and"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:204
+msgid "Give the rule a name so your team knows what it covers."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:211
+msgid "Pick at least one delivery channel."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:223
+msgid "Pick at least one item for this scope, or switch to All products."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:231
+msgid "This condition needs a value."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:276
+msgid "Rule not found"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:279
+msgid "It may have been deleted."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:283
+#: dev/pages/RuleEditPage/index.js:315
+msgid "Back to rules"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:304
+msgid "You’ve used your free rule"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:307
+msgid "Free includes one alert rule. Edit the rule you have, or upgrade to add more."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:350
+msgid "Rule details"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:354
+msgid "Name it so your team knows what it covers."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:363
+msgid "Rule name"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:388
+msgid "Description"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:393
+msgid "(optional)"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:403
+msgid "Shown in the rules table and notification logs"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:422
+#: dev/pages/RuleEditPage/index.js:429
+#: dev/pages/RulesPage/index.js:424
+msgid "Enable this rule"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:435
+msgid "Disabled rules keep their settings but never fire."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:446
+msgid "Apply rule to"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:450
+msgid "Pick the smallest scope that covers what you need."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:574
+msgid "Conditions"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:578
+msgid "The alert fires when these are true."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:614
+msgid "When"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:618
+msgid "And"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:628
+msgid "Field"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:693
+msgid "Operator"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:739
+msgid "Value"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:775
+msgid "Remove condition"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:813
+msgid "Add condition"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:861
+msgid "Notification"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:865
+msgid "Where this rule’s alerts are delivered."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:917
+msgid "Activate its add-on to use this channel."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:921
+msgid "Delivered as soon as the rule fires."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:968
+msgid "Recipient type"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:997
+msgid "Role"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1033
+msgid "Choose a role…"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1125
+msgid "Roles resolve to their current users at send time, so staff changes need no edit here."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1136
+msgid "Free sends every rule to your global recipients. Pro lets each rule notify different people."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1148
+#: dev/pages/RuleEditPage/index.js:1397
+#: dev/pages/RulesPage/index.js:109
+msgid "Global recipients"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1170
+msgid "5 · Advanced options"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1176
+msgid "Duplicate prevention, cooldown, frequency. Sensible defaults already applied."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1184
+msgid "Hide"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1185
+msgid "Show"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1205
+#: dev/pages/RuleEditPage/index.js:1212
+#: dev/pages/SettingsPage/index.js:340
+msgid "Prevent duplicate alerts"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1218
+msgid "Only alert when the stock state changes, not on every save."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1231
+msgid "Cooldown period"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1261
+#: dev/pages/SettingsPage/index.js:359
+msgid "Minimum gap between two alerts for the same product."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1273
+msgid "Notification frequency"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1290
+msgid "Immediately"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1296
+msgid "Daily digest"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1302
+msgid "Weekly digest"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1325
+msgid "Save rule"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1353
+msgid "Check the highlighted fields."
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1367
+msgid "Rule summary"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1372
+msgid "Scope"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1379
+#: dev/pages/RulesPage/index.js:199
+msgid "Condition"
+msgstr ""
+
+#: dev/pages/RuleEditPage/index.js:1403
+msgid "Cooldown"
+msgstr ""
+
+#. translators: %d: approximate number of products.
+#: dev/pages/RuleEditPage/index.js:1428
+#, js-format
+msgid "Roughly %d product currently matches this rule’s scope."
+msgid_plural "Roughly %d products currently match this rule’s scope."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/RulesPage/index.js:32
+msgid "any product in scope"
+msgstr ""
+
+#. translators: %s: comma-separated names.
+#: dev/pages/RulesPage/index.js:71
+#, js-format
+msgid "Categories: %s"
+msgstr ""
+
+#. translators: %s: comma-separated names.
+#: dev/pages/RulesPage/index.js:79
+#, js-format
+msgid "Tags: %s"
+msgstr ""
+
+#. translators: %d: number of selected products.
+#: dev/pages/RulesPage/index.js:88
+#, js-format
+msgid "%d selected product"
+msgid_plural "%d selected products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the original rule name.
+#: dev/pages/RulesPage/index.js:183
+#, js-format
+msgid "%s (copy)"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:198
+#: dev/pages/RulesPage/index.js:286
+msgid "Applies to"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:203
+msgid "Last triggered"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:221
+msgid "1 of 1 rule used on Free — Pro removes the limit"
+msgstr ""
+
+#. translators: %d: number of rules.
+#: dev/pages/RulesPage/index.js:227
+#, js-format
+msgid "%d rule · evaluated top to bottom, first match wins"
+msgid_plural "%d rules · evaluated top to bottom, first match wins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/RulesPage/index.js:240
+#: dev/pages/RulesPage/index.js:347
+msgid "Add Alert Rule"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:254
+msgid "Search rules…"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:276
+msgid "Enabled"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:280
+msgid "Disabled"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:294
+msgid "Applies to: any"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:338
+msgid "No alert rules yet"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:342
+msgid "A rule decides which products are watched, when an alert fires, and who hears about it."
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:370
+msgid "Move up"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:382
+msgid "Move down"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:441
+msgid "Edit"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:448
+msgid "Duplicate"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:472
+msgid "Multiple Alert Rules"
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:476
+msgid "Free includes one global rule. Pro lets you create separate rules per product, category, tag or variation — each with its own threshold, recipients and cooldown."
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:480
+msgid "Your existing rule keeps working exactly as it does now."
+msgstr ""
+
+#: dev/pages/RulesPage/index.js:490
+msgid "Delete this alert rule?"
+msgstr ""
+
+#. translators: 1: rule name, 2: number of matched products.
+#: dev/pages/RulesPage/index.js:495
+#, js-format
+msgid "“%1$s” will stop watching about %2$d product. Past notification logs are kept."
+msgid_plural "“%1$s” will stop watching about %2$d products. Past notification logs are kept."
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/RulesPage/index.js:506
+msgid "Delete rule"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:101
+#: dev/pages/SettingsPage/index.js:729
+msgid "Save changes"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:142
+#: dev/pages/SettingsPage/index.js:147
+msgid "General"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:143
+msgid "Master switch & defaults"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:148
+msgid "Applies to every rule unless a rule overrides it."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:158
+msgid "Enable stock notifications"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:162
+msgid "Master switch. Rules stay saved while it is off."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:173
+msgid "Default threshold"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:177
+msgid "Used by the global fallback rule and by any product without its own override."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:198
+msgid "Default recipients"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:202
+msgid "Comma-separated email addresses. Manage roles on the Notifications screen."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:233
+msgid "Sender & template"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:238
+msgid "Sender identity and message wording."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:248
+msgid "From name"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:264
+msgid "From address"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:268
+msgid "Leave blank to use the WooCommerce email sender."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:285
+msgid "Subject"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:286
+msgid "Placeholders: {product_name} {sku} {stock} {threshold} {alert_type}"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:302
+msgid "Message"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:303
+msgid "Wrapped in your store’s WooCommerce email template."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:324
+#: dev/pages/SettingsPage/index.js:329
+msgid "Alerts"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:325
+msgid "Duplicates & cooldown"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:330
+msgid "How often the same product may alert you."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:344
+msgid "Alert only when the stock state changes."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:355
+msgid "Default cooldown"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:387
+msgid "Alert on back in stock"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:391
+msgid "Also notify when a product recovers above its threshold."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:407
+#: dev/pages/SettingsPage/index.js:413
+msgid "Appearance"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:408
+msgid "Light or dark"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:416
+msgid "Applies instantly and follows your account across browsers — there is nothing to save here."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:429
+msgid "Light"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:436
+msgid "Dark"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:493
+msgid "Key & entitlement"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:506
+msgid "Addon settings"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:523
+msgid "Pro add-on"
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:566
+msgid "This add-on has no settings of its own."
+msgstr ""
+
+#. translators: %s: add-on names that must be active first.
+#: dev/pages/SettingsPage/index.js:683
+#, js-format
+msgid "Also needs %s switched on."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:689
+msgid "Settings become editable as soon as a licence is active."
+msgstr ""
+
+#: dev/pages/SettingsPage/index.js:717
+msgid "A add-on this one depends on is inactive, so these settings cannot take effect yet. Activate it on the Add-ons page first."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:21
+msgid "Alert rules — scope a rule to products, categories, tags or variations, build conditions with AND/OR, and order rules by priority. The first rule that matches wins."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:28
+msgid "A dashboard with low-stock and out-of-stock counts, a 7/30/90-day alert chart, your most-alerted products and the latest notifications."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:35
+msgid "Notification logs — every delivery attempt recorded with product, rule, channel, recipient and status, with filtering, retry and CSV export."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:42
+msgid "A Products screen for editing per-product thresholds in bulk and muting products you no longer restock."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:49
+msgid "Add-ons for Slack, Discord, Twilio SMS, Webhooks, Custom Webhook Events and Reports & Analytics."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:56
+msgid "Per-rule channels, recipients and cooldown windows, so one rule can page you on Slack while another emails the warehouse."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:63
+msgid "Light and dark admin themes, remembered per user, and log retention that prunes itself daily."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:70
+msgid "Plugin screens now require the “manage WooCommerce” capability instead of “manage options”, so shop managers can use them."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:77
+msgid "Logs are filtered and paginated on the server instead of sending 200 rows for the browser to sift through."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:84
+msgid "Uninstalling never actually removed the plugin’s database table. Removal now works, covers options, rules and scheduled events, and keeps your data unless you have opted in to deleting it."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:91
+msgid "Rebuilt on a layered architecture with an autoloader and one service registry; new extension points: lsaw_register_channels, lsaw_register_addons, lsaw_required_capability, lsaw_license_state, lsaw_rule_matched, lsaw_alert_logged."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:103
+msgid "Reliable stock detection via native WooCommerce hooks — alerts now fire on manual edits, CSV imports, POS and external API stock changes, not only orders."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:110
+msgid "Per-product thresholds, using WooCommerce’s native \"Low stock amount\" field."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:117
+msgid "State-change deduplication — a product that stays low no longer sends repeated emails."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:124
+msgid "Branded WooCommerce email that inherits your store’s header and footer, replacing the plain wp_mail() message."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:131
+msgid "Multiple notification recipients."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:138
+msgid "Out-of-stock and backorder alerts, alongside low stock."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:145
+msgid "High-Performance Order Storage (HPOS) compatibility declaration."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:152
+msgid "Variation-aware product names in emails and the alert log."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:159
+msgid "New extension hooks: lsaw_stock_change_detected, lsaw_stock_threshold, lsaw_should_send_alert, lsaw_before_send_alert, lsaw_after_alert_sent, lsaw_alert_recipients."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:171
+msgid "Initial release."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:175
+msgid "Email alert on low stock."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:179
+msgid "Global alert quantity setting."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:186
+msgid "Alert log for the last 10 alerts."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:203
+msgid "New"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:204
+msgid "Improved"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:205
+msgid "Fixed"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:206
+msgid "Dev"
+msgstr ""
+
+#. translators: %s: version number.
+#: dev/pages/WhatsNewPage/index.js:221
+#, js-format
+msgid "What’s new in Low Stock Alert %s"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:227
+msgid "What’s new in Low Stock Alert"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:233
+msgid "Every change shipped so far, newest first. Thanks for keeping the plugin up to date."
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:241
+msgid "Back to dashboard"
+msgstr ""
+
+#. translators: %s: version number.
+#: dev/pages/WhatsNewPage/index.js:256
+#, js-format
+msgid "Version %s"
+msgstr ""
+
+#: dev/pages/WhatsNewPage/index.js:262
+msgid "Installed"
+msgstr ""
+
+#: dev/redux/Slices/settingsSlice/settingsSlice.js:43
+msgid "Settings saved."
+msgstr ""
+
+#: dev/utils/helper.js:94
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: dev/utils/helper.js:143
+msgid "Healthy"
+msgstr ""
+
+#: dev/utils/helper.js:149
+msgid "Sent"
+msgstr ""
+
+#: dev/utils/helper.js:150
+msgid "Failed"
+msgstr ""
+
+#: dev/utils/helper.js:151
+msgid "Pending"
+msgstr ""
+
+#: dev/utils/helper.js:184
+msgid "Stock change"
+msgstr ""
+
+#: dev/utils/helper.js:185
+msgid "Order paid"
+msgstr ""
+
+#: dev/utils/helper.js:186
+msgid "Order refunded"
+msgstr ""
+
+#: dev/utils/helper.js:187
+msgid "Manual"
+msgstr ""
+
+#: dev/utils/helper.js:188
+msgid "Scheduled check"
+msgstr ""
+
+#: dev/utils/helper.js:189
+msgid "Product import"
+msgstr ""
+
+#: dev/utils/helper.js:197
+msgid "No cooldown"
+msgstr ""
+
+#: dev/utils/helper.js:198
+msgid "1 hour"
+msgstr ""
+
+#: dev/utils/helper.js:199
+msgid "6 hours"
+msgstr ""
+
+#: dev/utils/helper.js:200
+msgid "24 hours"
+msgstr ""
