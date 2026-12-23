@@ -26,6 +26,7 @@ use LSAW\Domain\Rules\Rule_Matcher;
 use LSAW\Domain\Rules\Rule_Post_Type;
 use LSAW\Domain\Rules\Rule_Repository;
 use LSAW\Domain\Stock\State_Classifier;
+use LSAW\Domain\Stock\Stock_Snapshot;
 use LSAW\Domain\Stock\Stock_Watcher;
 use LSAW\Domain\Stock\Threshold_Resolver;
 use LSAW\Install\Installer;
@@ -118,6 +119,7 @@ final class Plugin {
 			'recipients' => $recipients,
 			'dispatcher' => $dispatcher,
 			'engine'     => $engine,
+			'snapshot'   => new Stock_Snapshot( $engine ),
 			'digests'    => $digests,
 			'addons'     => $addons,
 			'screen'     => $screen,
@@ -139,6 +141,7 @@ final class Plugin {
 
 		$this->services['post_type']->register();
 		$this->services['watcher']->register();
+		$this->services['snapshot']->register();
 		$this->services['menu']->register();
 		$this->services['screen']->register();
 		$this->services['assets']->register();
@@ -159,7 +162,7 @@ final class Plugin {
 		$controllers = array(
 			new Settings_Controller( $this->services['addons'] ),
 			new Rules_Controller( $this->services['rules'], $this->services['matcher'] ),
-			new Stats_Controller( $this->services['logs'] ),
+			new Stats_Controller( $this->services['logs'], $this->services['snapshot'] ),
 			new Roles_Controller( $this->services['recipients'], $this->services['channels'], $this->services['logs'] ),
 			new Addons_Controller( $this->services['addons'], $this->services['channels'], $this->services['logs'] ),
 		);

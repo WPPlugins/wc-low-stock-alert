@@ -156,6 +156,8 @@
 	--lsaw-series-low: #e9a13b;
 	--lsaw-series-out: #dc5247;
 	--lsaw-series-back: #3a86d9;
+	--lsaw-series-ok: #2f9e63;
+	--lsaw-series-backorder: #7c5cf0;
 
 	--lsaw-scrim: rgba(13, 20, 29, 0.42);
 }
@@ -377,7 +379,7 @@ html[data-theme='dark'] body.lsaw-app-screen {
 	/* ---- Page shell -------------------------------------------------- */
 	.lsaw-page {
 		padding: 24px 28px 56px;
-		max-width: 1280px;
+		max-width: 1640px;
 		width: 100%;
 		margin: 0 auto;
 		box-sizing: border-box;
@@ -426,6 +428,49 @@ html[data-theme='dark'] body.lsaw-app-screen {
 		border: 1px solid var(--lsaw-border);
 		border-radius: var(--lsaw-r-md);
 		padding: 20px 22px;
+	}
+
+	/* ---- Dashboard stat cards ---------------------------------------
+	 * A tinted `.lsaw-panel`. The tone reuses a status fill, so "low" is the
+	 * same amber on the card, the badge and the chart.
+	 * ---------------------------------------------------------------- */
+	.lsaw-stat {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+		width: 100%;
+		text-align: left;
+		font: inherit;
+		color: inherit;
+	}
+
+	.lsaw-stat--low {
+		background: var(--lsaw-badge-low-bg);
+		border-color: var(--lsaw-badge-low-border);
+	}
+
+	.lsaw-stat--out {
+		background: var(--lsaw-badge-out-bg);
+		border-color: var(--lsaw-badge-out-border);
+	}
+
+	.lsaw-stat--info {
+		background: var(--lsaw-tint);
+		border-color: var(--lsaw-tint-border);
+	}
+
+	.lsaw-stat--sent {
+		background: var(--lsaw-badge-sent-bg);
+		border-color: var(--lsaw-badge-sent-border);
+	}
+
+	button.lsaw-stat {
+		cursor: pointer;
+
+		&:hover {
+			box-shadow: var(--lsaw-shadow-md);
+		}
 	}
 
 	/* ---- App header. Full-bleed bar above every screen. --------------

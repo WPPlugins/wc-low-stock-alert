@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Low Stock Alert for WooCommerce 3.0.0\n"
+"Project-Id-Version: Low Stock Alert for WooCommerce 3.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wc-low-stock-alert\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T09:39:58+00:00\n"
+"POT-Creation-Date: 2026-12-23T09:50:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wc-low-stock-alert\n"
@@ -189,16 +189,17 @@ msgstr ""
 
 #: includes/Addons/class-addon-catalog.php:181
 #: includes/Domain/Alerts/class-alert-context.php:117
-#: dev/pages/DashboardPage/index.js:53
-#: dev/pages/DashboardPage/index.js:186
+#: dev/pages/DashboardPage/StatCards.js:117
+#: dev/pages/DashboardPage/TrendChart.js:34
 #: dev/utils/helper.js:140
+#: dev/utils/helper.js:167
 msgid "Out of stock"
 msgstr ""
 
 #: includes/Addons/class-addon-catalog.php:188
 #: includes/Domain/Alerts/class-alert-context.php:118
 #: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:167
-#: dev/pages/DashboardPage/index.js:54
+#: dev/pages/DashboardPage/TrendChart.js:39
 #: dev/utils/helper.js:141
 msgid "Back in stock"
 msgstr ""
@@ -334,7 +335,7 @@ msgstr ""
 
 #: includes/Addons/Modules/class-discord-addon.php:43
 #: includes/Addons/Modules/class-slack-addon.php:43
-#: includes/Admin/class-menu.php:92
+#: includes/Admin/class-menu.php:95
 #: includes/Channels/class-discord-channel.php:65
 #: includes/Channels/class-slack-channel.php:38
 #: includes/Integrations/Emails/class-wc-email-lsaw-low-stock.php:37
@@ -349,7 +350,7 @@ msgid "Report sent to %s."
 msgstr ""
 
 #: includes/Addons/Modules/class-reports-addon.php:83
-#: includes/Admin/class-menu.php:58
+#: includes/Admin/class-menu.php:61
 msgid "Reports"
 msgstr ""
 
@@ -417,65 +418,71 @@ msgstr ""
 msgid "Optional. When set, each request carries X-LSAW-Signature: sha256=… so your endpoint can verify the payload came from this store."
 msgstr ""
 
-#: includes/Admin/class-menu.php:33
+#: includes/Admin/class-menu.php:36
 #: dev/components/AppHeader/index.js:31
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/class-menu.php:38
+#: includes/Admin/class-menu.php:41
 #: includes/Domain/Rules/class-rule-post-type.php:78
 #: dev/components/AppHeader/index.js:35
 msgid "Alert Rules"
 msgstr ""
 
-#: includes/Admin/class-menu.php:43
+#: includes/Admin/class-menu.php:46
 #: dev/components/AppHeader/index.js:45
 msgid "Notifications"
 msgstr ""
 
-#: includes/Admin/class-menu.php:48
+#: includes/Admin/class-menu.php:51
 #: dev/components/AppHeader/index.js:50
 #: dev/pages/LogsPage/index.js:68
 msgid "Notification Logs"
 msgstr ""
 
-#: includes/Admin/class-menu.php:53
+#: includes/Admin/class-menu.php:56
 #: dev/components/AppHeader/index.js:55
 msgid "Products"
 msgstr ""
 
-#: includes/Admin/class-menu.php:64
+#: includes/Admin/class-menu.php:67
 #: dev/components/AppHeader/index.js:65
+#: dev/pages/AddonsPage/index.js:267
 msgid "Add-ons"
 msgstr ""
 
-#: includes/Admin/class-menu.php:69
+#: includes/Admin/class-menu.php:72
 #: dev/components/AppHeader/index.js:70
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/class-menu.php:91
+#: includes/Admin/class-menu.php:94
 msgid "Low Stock"
+msgstr ""
+
+#: includes/Admin/class-menu.php:130
+#: includes/Admin/class-menu.php:131
+msgid "Get Pro"
 msgstr ""
 
 #: includes/Channels/class-discord-channel.php:48
 #: includes/Channels/class-slack-channel.php:53
 #: templates/emails/low-stock-alert.php:57
 #: templates/emails/plain/low-stock-alert.php:36
-#: dev/pages/DashboardPage/index.js:164
+#: dev/pages/DashboardPage/InventoryTable.js:98
 #: dev/pages/LogsPage/LogDetail.js:44
 #: dev/pages/NotificationsPage/index.js:458
-#: dev/pages/ProductsPage/index.js:156
+#: dev/pages/ProductsPage/index.js:160
 msgid "SKU"
 msgstr ""
 
 #: includes/Channels/class-discord-channel.php:49
 #: includes/Channels/class-slack-channel.php:54
-#: dev/pages/DashboardPage/index.js:165
+#: dev/pages/DashboardPage/InventoryTable.js:100
 #: dev/pages/LogsPage/LogDetail.js:82
 #: dev/pages/NotificationsPage/index.js:466
 #: dev/pages/ProductsPage/index.js:100
-#: dev/pages/ProductsPage/index.js:157
+#: dev/pages/ProductsPage/index.js:161
 msgid "Stock"
 msgstr ""
 
@@ -483,24 +490,26 @@ msgstr ""
 #: includes/Channels/class-slack-channel.php:55
 #: templates/emails/low-stock-alert.php:66
 #: templates/emails/plain/low-stock-alert.php:40
-#: dev/pages/DashboardPage/index.js:166
+#: dev/pages/DashboardPage/InventoryTable.js:101
 #: dev/pages/LogsPage/LogDetail.js:53
 #: dev/pages/NotificationsPage/index.js:472
 #: dev/pages/ProductsPage/index.js:102
-#: dev/pages/ProductsPage/index.js:158
+#: dev/pages/ProductsPage/index.js:162
 msgid "Threshold"
 msgstr ""
 
 #: includes/Channels/class-discord-channel.php:51
 #: includes/Channels/class-slack-channel.php:56
 #: dev/pages/LogsPage/index.js:86
-#: dev/pages/LogsPage/index.js:128
+#: dev/pages/LogsPage/index.js:144
 #: dev/pages/LogsPage/LogDetail.js:47
 #: dev/pages/RulesPage/index.js:197
 msgid "Rule"
 msgstr ""
 
 #: includes/Channels/class-email-channel.php:27
+#: dev/pages/LogsPage/index.js:107
+#: dev/pages/LogsPage/index.js:126
 #: dev/pages/NotificationsPage/index.js:225
 #: dev/pages/RuleEditPage/index.js:295
 #: dev/pages/RuleEditPage/index.js:991
@@ -544,33 +553,37 @@ msgstr ""
 msgid "%1$s returned HTTP %2$d: %3$s"
 msgstr ""
 
-#: includes/class-plugin.php:226
+#: includes/class-plugin.php:229
 #: includes/Domain/Alerts/class-alert-context.php:102
+#: dev/pages/LogsPage/index.js:123
 #: dev/pages/NotificationsPage/index.js:50
 msgid "Global fallback"
 msgstr ""
 
-#: includes/class-plugin.php:227
+#: includes/class-plugin.php:230
 msgid "Applies when nothing else matches."
 msgstr ""
 
-#: includes/class-plugin.php:259
+#: includes/class-plugin.php:262
 msgid "Low Stock Alert:"
 msgstr ""
 
-#: includes/class-plugin.php:260
+#: includes/class-plugin.php:263
 msgid "This plugin requires WooCommerce to be installed and activated."
 msgstr ""
 
 #: includes/Domain/Alerts/class-alert-context.php:116
-#: dev/pages/DashboardPage/index.js:52
+#: dev/pages/DashboardPage/StatCards.js:109
+#: dev/pages/DashboardPage/TrendChart.js:31
 #: dev/pages/NotificationsPage/index.js:49
 #: dev/utils/helper.js:139
+#: dev/utils/helper.js:166
 msgid "Low stock"
 msgstr ""
 
 #: includes/Domain/Alerts/class-alert-context.php:119
 #: dev/utils/helper.js:142
+#: dev/utils/helper.js:168
 msgid "Backorder"
 msgstr ""
 
@@ -615,7 +628,7 @@ msgstr ""
 msgid "Rule not found."
 msgstr ""
 
-#: includes/Domain/Rules/class-rule-repository.php:434
+#: includes/Domain/Rules/class-rule-repository.php:436
 msgid "Scoping by tag or variation is part of the Pro version."
 msgstr ""
 
@@ -780,12 +793,13 @@ msgstr ""
 
 #: templates/emails/low-stock-alert.php:52
 #: templates/emails/plain/low-stock-alert.php:33
-#: dev/pages/DashboardPage/index.js:163
+#: dev/pages/DashboardPage/InventoryTable.js:97
+#: dev/pages/DashboardPage/RecentAlerts.js:55
 #: dev/pages/LogsPage/index.js:84
-#: dev/pages/LogsPage/index.js:127
+#: dev/pages/LogsPage/index.js:143
 #: dev/pages/LogsPage/LogDetail.js:41
 #: dev/pages/ProductsPage/index.js:98
-#: dev/pages/ProductsPage/index.js:155
+#: dev/pages/ProductsPage/index.js:159
 msgid "Product"
 msgstr ""
 
@@ -796,11 +810,12 @@ msgstr ""
 
 #: templates/emails/low-stock-alert.php:70
 #: templates/emails/plain/low-stock-alert.php:41
-#: dev/pages/DashboardPage/index.js:169
-#: dev/pages/DashboardPage/index.js:442
+#: dev/pages/AddonsPage/index.js:278
+#: dev/pages/DashboardPage/InventoryTable.js:102
+#: dev/pages/DashboardPage/RecentAlerts.js:58
 #: dev/pages/LogsPage/index.js:91
-#: dev/pages/LogsPage/index.js:132
-#: dev/pages/LogsPage/index.js:154
+#: dev/pages/LogsPage/index.js:148
+#: dev/pages/LogsPage/index.js:170
 #: dev/pages/RulesPage/index.js:205
 #: dev/pages/RulesPage/index.js:261
 msgid "Status"
@@ -818,6 +833,10 @@ msgstr ""
 msgid "Edit product stock"
 msgstr ""
 
+#: dev/admin.js:84
+msgid "You do not have permission to manage stock alerts."
+msgstr ""
+
 #: dev/components/AddonBadge/index.js:14
 msgid "Addon"
 msgstr ""
@@ -827,9 +846,9 @@ msgid "What’s New"
 msgstr ""
 
 #: dev/components/AppHeader/index.js:80
-#: dev/components/AppHeader/index.js:252
+#: dev/components/AppHeader/index.js:258
 #: dev/components/LockedPanel/index.js:60
-#: dev/pages/AddonsPage/index.js:361
+#: dev/pages/AddonsPage/index.js:115
 #: dev/pages/RuleEditPage/index.js:320
 msgid "Upgrade to Pro"
 msgstr ""
@@ -838,32 +857,32 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:179
-#: dev/components/AppHeader/index.js:183
+#: dev/components/AppHeader/index.js:182
+#: dev/components/AppHeader/index.js:186
 msgid "Documentation"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:192
-#: dev/components/AppHeader/index.js:196
-#: dev/pages/PricingPage/index.js:1176
+#: dev/components/AppHeader/index.js:198
+#: dev/components/AppHeader/index.js:202
+#: dev/pages/PricingPage/index.js:1317
 msgid "Support"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:205
+#: dev/components/AppHeader/index.js:211
 msgid "Switch to light theme"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:209
+#: dev/components/AppHeader/index.js:215
 msgid "Switch to dark theme"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:239
+#: dev/components/AppHeader/index.js:245
 msgid "License active"
 msgstr ""
 
-#: dev/components/AppHeader/index.js:240
+#: dev/components/AppHeader/index.js:246
 #: dev/components/LicensePanel/index.js:119
-#: dev/pages/PricingPage/index.js:629
+#: dev/pages/PricingPage/index.js:748
 msgid "Activate license"
 msgstr ""
 
@@ -873,7 +892,7 @@ msgid "Delete"
 msgstr ""
 
 #: dev/components/ConfirmDialog/index.js:17
-#: dev/pages/ProductsPage/index.js:314
+#: dev/pages/ProductsPage/index.js:318
 #: dev/pages/RuleEditPage/index.js:1316
 msgid "Cancel"
 msgstr ""
@@ -891,7 +910,7 @@ msgid "The request failed. Your alerts are still being recorded."
 msgstr ""
 
 #: dev/components/DataTable/index.js:66
-#: dev/pages/DashboardPage/index.js:294
+#: dev/pages/DashboardPage/index.js:176
 msgid "Try again"
 msgstr ""
 
@@ -901,8 +920,8 @@ msgstr ""
 
 #: dev/components/Drawer/index.js:102
 #: dev/components/RolePicker/index.js:165
-#: dev/pages/PricingPage/index.js:612
-#: dev/pages/PricingPage/index.js:621
+#: dev/pages/PricingPage/index.js:731
+#: dev/pages/PricingPage/index.js:740
 msgid "Close"
 msgstr ""
 
@@ -920,14 +939,12 @@ msgid "License"
 msgstr ""
 
 #: dev/components/LicensePanel/index.js:49
-#: dev/pages/AddonsPage/index.js:55
-#: dev/pages/AddonsPage/index.js:298
+#: dev/pages/AddonsPage/index.js:79
 msgid "Active"
 msgstr ""
 
 #: dev/components/LicensePanel/index.js:50
-#: dev/pages/AddonsPage/index.js:56
-#: dev/pages/AddonsPage/index.js:302
+#: dev/pages/AddonsPage/index.js:80
 msgid "Inactive"
 msgstr ""
 
@@ -936,6 +953,7 @@ msgid "Key"
 msgstr ""
 
 #: dev/components/LicensePanel/index.js:61
+#: dev/pages/AddonsPage/index.js:271
 msgid "Plan"
 msgstr ""
 
@@ -1006,8 +1024,9 @@ msgid "Next page"
 msgstr ""
 
 #: dev/components/ProBadge/index.js:19
-#: dev/pages/AddonsPage/index.js:54
-#: dev/pages/PricingPage/index.js:1071
+#: dev/pages/AddonsPage/index.js:74
+#: dev/pages/PricingPage/index.js:522
+#: dev/pages/PricingPage/index.js:1209
 msgid "Pro"
 msgstr ""
 
@@ -1092,228 +1111,264 @@ msgstr ""
 msgid "Clear search"
 msgstr ""
 
-#: dev/pages/AddonsPage/index.js:53
-#: dev/pages/PricingPage/index.js:1061
+#: dev/pages/AddonsPage/index.js:72
+msgid "All Plans"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:73
+#: dev/pages/PricingPage/index.js:523
+#: dev/pages/PricingPage/index.js:1199
 msgid "Free"
 msgstr ""
 
+#: dev/pages/AddonsPage/index.js:78
+msgid "All Status"
+msgstr ""
+
 #: dev/pages/AddonsPage/index.js:109
-#: dev/pages/PricingPage/index.js:263
+#: dev/pages/AddonsPage/index.js:235
+#: dev/pages/PricingPage/index.js:356
 msgid "Coming soon"
 msgstr ""
 
-#: dev/pages/AddonsPage/index.js:120
-msgid "Requires Pro · preview its settings in Settings"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:124
-msgid "Requires Pro"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:143
+#: dev/pages/AddonsPage/index.js:123
 msgid "Ships with the Pro plugin — not installed"
 msgstr ""
 
-#. translators: %s: the add-on that must be activated first.
-#: dev/pages/AddonsPage/index.js:155
-#, js-format
-msgid "Activate %s first"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:163
-msgid "Active · configuration in Settings"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:170
-msgid "Not active"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:211
-msgid "Search add-ons…"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:225
-msgid "No add-ons available yet"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:229
-msgid "No add-ons match"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:233
-msgid "Add-ons ship with the Pro plugin. Once it is installed, its modules appear here."
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:237
-msgid "Try a different search term or filter."
+#: dev/pages/AddonsPage/index.js:181
+msgid "Configure"
 msgstr ""
 
 #. translators: %s: add-on name.
-#: dev/pages/AddonsPage/index.js:342
+#: dev/pages/AddonsPage/index.js:187
+#, js-format
+msgid "Configure %s"
+msgstr ""
+
+#. translators: %s: add-on name.
+#: dev/pages/AddonsPage/index.js:204
 #, js-format
 msgid "Activate %s"
 msgstr ""
 
-#: dev/pages/AddonsPage/index.js:373
-msgid "Configure"
-msgstr ""
-
-#: dev/pages/AddonsPage/index.js:393
-msgid "Working…"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:167
-#: dev/pages/DashboardPage/index.js:408
-#: dev/pages/LogsPage/index.js:189
-#: dev/pages/LogsPage/LogDetail.js:62
-msgid "Alert type"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:168
-#: dev/pages/LogsPage/index.js:82
-#: dev/pages/LogsPage/index.js:126
-msgid "Date"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:177
-msgid "Low stock products"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:179
-msgid "currently below threshold"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:188
-msgid "need reorder now"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:192
-msgid "Alerts triggered"
-msgstr ""
-
-#. translators: %d: number of days in the selected range.
-#: dev/pages/DashboardPage/index.js:196
+#. translators: %s: the add-on that must be activated first.
+#: dev/pages/AddonsPage/index.js:252
 #, js-format
-msgid "last %d day"
-msgid_plural "last %d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: dev/pages/DashboardPage/index.js:207
-msgid "Notifications sent"
+msgid "Activate %s first"
 msgstr ""
 
-#. translators: %d: number of failed deliveries.
-#: dev/pages/DashboardPage/index.js:213
+#: dev/pages/AddonsPage/index.js:290
+msgid "Search Add-ons"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:304
+msgid "No add-ons available yet"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:308
+msgid "No add-ons match"
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:312
+msgid "Add-ons ship with the Pro plugin. Once it is installed, its modules appear here."
+msgstr ""
+
+#: dev/pages/AddonsPage/index.js:316
+msgid "Try a different search term or filter."
+msgstr ""
+
+#: dev/pages/DashboardPage/AttentionList.js:13
+msgid "Every tracked product is healthy."
+msgstr ""
+
+#. translators: 1: stock quantity, 2: threshold, 3: SKU.
+#: dev/pages/DashboardPage/AttentionList.js:43
 #, js-format
-msgid "%d failed delivery"
-msgid_plural "%d failed deliveries"
-msgstr[0] ""
-msgstr[1] ""
-
-#: dev/pages/DashboardPage/index.js:221
-msgid "no failures"
+msgid "Stock %1$d / %2$d · %3$s"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:230
-msgid "Stock Alert Overview"
+#: dev/pages/DashboardPage/index.js:23
+msgid "Date range"
 msgstr ""
 
 #. translators: %d: number of days.
-#: dev/pages/DashboardPage/index.js:252
+#: dev/pages/DashboardPage/index.js:39
 #, js-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dev/pages/DashboardPage/index.js:265
-msgid "Alerts by type over the selected range."
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:280
-msgid "Couldn’t load the chart"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:287
-msgid "Your alerts are still being recorded."
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:310
-msgid "No alerts in this range"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:314
-msgid "The chart fills in as products cross their thresholds. Try a longer range, or check that a rule is enabled."
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:319
-msgid "Review alert rules"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:331
-msgid "Top Alert Products"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:334
-msgid "Most alerts triggered in this range."
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:369
+#: dev/pages/DashboardPage/index.js:63
 msgid "Nothing yet — this fills in as alerts are sent."
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:381
-msgid "Recent Alerts"
+#: dev/pages/DashboardPage/index.js:137
+msgid "Stock overview"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:388
-msgid "View notification logs"
+#: dev/pages/DashboardPage/index.js:140
+msgid "What needs restocking, and which alerts went out."
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:401
-#: dev/pages/ProductsPage/index.js:192
+#: dev/pages/DashboardPage/index.js:149
+msgid "Add rule"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:162
+msgid "Couldn’t load the dashboard"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:169
+msgid "Your alerts are still being recorded."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:213
+msgid "Alerts over time"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:230
+msgid "No alerts in this range"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:234
+msgid "The chart fills in as products cross their thresholds. Try a longer range, or check that a rule is enabled."
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:239
+msgid "Review alert rules"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:250
+#: dev/pages/DashboardPage/StatusDonut.js:63
+msgid "Stock status overview"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:263
+msgid "Needs attention"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:272
+msgid "Manage products"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:283
+msgid "Top alert products"
+msgstr ""
+
+#: dev/pages/DashboardPage/index.js:296
+msgid "Inventory"
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:99
+msgid "Category"
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:110
+#: dev/pages/RuleEditPage/index.js:78
+msgid "Stock status"
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:129
+msgid "All"
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:142
+#: dev/pages/ProductsPage/index.js:196
 msgid "Search product or SKU…"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:419
-#: dev/pages/LogsPage/index.js:197
-msgid "All alert types"
+#: dev/pages/DashboardPage/InventoryTable.js:161
+msgid "No matching products"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:452
-#: dev/pages/LogsPage/index.js:162
-#: dev/pages/RulesPage/index.js:269
-msgid "All statuses"
+#: dev/pages/DashboardPage/InventoryTable.js:162
+msgid "No tracked products"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:482
+#: dev/pages/DashboardPage/InventoryTable.js:166
+msgid "Try another search or show every product."
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:170
+msgid "Turn on “Track stock quantity” for a product and it appears here."
+msgstr ""
+
+#: dev/pages/DashboardPage/InventoryTable.js:178
+msgid "Show everything"
+msgstr ""
+
+#: dev/pages/DashboardPage/RecentAlerts.js:56
+#: dev/pages/LogsPage/index.js:205
+#: dev/pages/LogsPage/LogDetail.js:62
+msgid "Alert type"
+msgstr ""
+
+#: dev/pages/DashboardPage/RecentAlerts.js:57
+#: dev/pages/LogsPage/index.js:82
+#: dev/pages/LogsPage/index.js:142
+msgid "Date"
+msgstr ""
+
+#: dev/pages/DashboardPage/RecentAlerts.js:65
+msgid "Recent Alerts"
+msgstr ""
+
+#: dev/pages/DashboardPage/RecentAlerts.js:72
+msgid "View notification logs"
+msgstr ""
+
+#: dev/pages/DashboardPage/RecentAlerts.js:86
 msgid "No alerts yet"
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:486
+#: dev/pages/DashboardPage/RecentAlerts.js:87
 msgid "Alerts appear here as soon as a product crosses a rule’s threshold."
 msgstr ""
 
-#: dev/pages/DashboardPage/index.js:491
-msgid "Create your first rule"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:539
-msgid "Notification logs are a Pro feature"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:543
-msgid "Pro records every notification with its delivery status, so you can see what was sent, to whom, and what failed."
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:548
-msgid "See what Pro adds"
-msgstr ""
-
-#: dev/pages/DashboardPage/index.js:561
-#: dev/pages/LogsPage/index.js:362
+#: dev/pages/DashboardPage/RecentAlerts.js:126
+#: dev/pages/LogsPage/index.js:378
 msgid "Notification detail"
+msgstr ""
+
+#. translators: %d: number of days.
+#: dev/pages/DashboardPage/StatCards.js:99
+#, js-format
+msgid "last %d day"
+msgid_plural "last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/DashboardPage/StatCards.js:111
+msgid "at or below threshold"
+msgstr ""
+
+#: dev/pages/DashboardPage/StatCards.js:119
+msgid "need reorder now"
+msgstr ""
+
+#: dev/pages/DashboardPage/StatCards.js:125
+msgid "Alerts triggered"
+msgstr ""
+
+#: dev/pages/DashboardPage/StatCards.js:150
+msgid "Notifications sent"
+msgstr ""
+
+#. translators: %d: number of failed deliveries.
+#: dev/pages/DashboardPage/StatCards.js:161
+#, js-format
+msgid "%d failed delivery"
+msgid_plural "%d failed deliveries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dev/pages/DashboardPage/StatusDonut.js:131
+msgid "tracked items"
+msgstr ""
+
+#: dev/pages/DashboardPage/TrendChart.js:64
+msgid "Alerts by type over the selected range."
 msgstr ""
 
 #: dev/pages/LogsPage/index.js:69
@@ -1325,70 +1380,102 @@ msgid "Includes CSV export of any filtered view."
 msgstr ""
 
 #: dev/pages/LogsPage/index.js:88
-#: dev/pages/LogsPage/index.js:129
-#: dev/pages/LogsPage/index.js:171
+#: dev/pages/LogsPage/index.js:145
+#: dev/pages/LogsPage/index.js:187
 #: dev/pages/LogsPage/LogDetail.js:59
 #: dev/pages/RuleEditPage/index.js:1383
 msgid "Channel"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:130
+#: dev/pages/LogsPage/index.js:98
+msgid "Aug 18, 09:14"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:101
+#: dev/pages/NotificationsPage/index.js:45
+#: dev/pages/ProductsPage/index.js:110
+msgid "Running Shoes — Size 9"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:104
+msgid "Footwear — critical stock"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:117
+msgid "Aug 18, 06:02"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:120
+#: dev/pages/ProductsPage/index.js:128
+msgid "Canvas Tote Bag"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:146
 #: dev/pages/LogsPage/LogDetail.js:56
 #: dev/pages/RuleEditPage/index.js:1008
 msgid "Recipient"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:131
+#: dev/pages/LogsPage/index.js:147
 #: dev/pages/LogsPage/LogDetail.js:65
 msgid "Trigger"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:135
+#: dev/pages/LogsPage/index.js:151
 #: dev/pages/RulesPage/index.js:208
 msgid "Actions"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:147
+#: dev/pages/LogsPage/index.js:163
 msgid "Search product, rule or recipient…"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:179
+#: dev/pages/LogsPage/index.js:178
+#: dev/pages/RulesPage/index.js:269
+msgid "All statuses"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:195
 msgid "All channels"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:221
+#: dev/pages/LogsPage/index.js:213
+msgid "All alert types"
+msgstr ""
+
+#: dev/pages/LogsPage/index.js:237
 msgid "From date"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:233
+#: dev/pages/LogsPage/index.js:249
 msgid "To date"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:248
+#: dev/pages/LogsPage/index.js:264
 msgid "Export CSV"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:249
+#: dev/pages/LogsPage/index.js:265
 msgid "Exporting…"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:264
+#: dev/pages/LogsPage/index.js:280
 msgid "No notifications match"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:268
+#: dev/pages/LogsPage/index.js:284
 msgid "Try a wider date range, or clear the filters to see everything that has been sent."
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:278
+#: dev/pages/LogsPage/index.js:294
 msgid "Clear filters"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:330
+#: dev/pages/LogsPage/index.js:346
 msgid "Retry"
 msgstr ""
 
-#: dev/pages/LogsPage/index.js:342
+#: dev/pages/LogsPage/index.js:358
 msgid "View"
 msgstr ""
 
@@ -1422,10 +1509,6 @@ msgstr ""
 
 #: dev/pages/LogsPage/LogDetail.js:121
 msgid "Retrying…"
-msgstr ""
-
-#: dev/pages/NotificationsPage/index.js:45
-msgid "Running Shoes — Size 9"
 msgstr ""
 
 #: dev/pages/NotificationsPage/index.js:167
@@ -1473,7 +1556,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: dev/pages/NotificationsPage/index.js:325
-#: dev/pages/PricingPage/index.js:229
 msgid "Extra recipients"
 msgstr ""
 
@@ -1537,346 +1619,422 @@ msgstr ""
 msgid "Sends to your own account, and records the attempt in the logs."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:57
+#: dev/pages/PricingPage/index.js:63
 msgid "Single site"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:58
+#: dev/pages/PricingPage/index.js:64
 msgid "One store. Everything in Pro, nothing held back."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:68
+#: dev/pages/PricingPage/index.js:74
 msgid "Growth"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:69
+#: dev/pages/PricingPage/index.js:75
 msgid "For a brand running a few storefronts or a staging copy."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:79
+#: dev/pages/PricingPage/index.js:85
 msgid "Agency"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:80
+#: dev/pages/PricingPage/index.js:86
 msgid "Put it on every client store you look after."
 msgstr ""
 
 #. translators: %d: number of sites.
-#: dev/pages/PricingPage/index.js:92
+#: dev/pages/PricingPage/index.js:98
 #, js-format
 msgid "%d site"
 msgid_plural "%d sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dev/pages/PricingPage/index.js:97
+#: dev/pages/PricingPage/index.js:103
 msgid "Unlimited alert rules, priority-ordered"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:98
-msgid "Unlimited recipients and per-rule routing"
+#: dev/pages/PricingPage/index.js:104
+msgid "Rules scoped by tag or single variation"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:99
-msgid "Per-product thresholds and muting"
+#: dev/pages/PricingPage/index.js:105
+#: dev/pages/PricingPage/index.js:289
+msgid "Products screen: bulk thresholds and muting"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:100
+#: dev/pages/PricingPage/index.js:106
+msgid "Any role, unlimited and per-rule recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:107
 msgid "Notification logs with retry and CSV export"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:101
+#: dev/pages/PricingPage/index.js:108
 msgid "Twilio SMS and Custom Webhook Events add-ons"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:102
-msgid "Updates and priority support"
-msgstr ""
-
 #: dev/pages/PricingPage/index.js:109
-msgid "Free: 1 rule"
+msgid "Webhook retries, Discord mentions, Slack channel and prefix"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:110
-msgid "One rule for your entire catalogue"
+#: dev/pages/PricingPage/index.js:349
+msgid "CSV attached to the report email"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:111
-msgid "A threshold of five makes sense for a pallet of mugs and is far too late for the product that carries your month. Free gives you exactly one rule, so one of those two is always wrong."
+msgid "Updates and priority support"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:115
-msgid "Unlimited rules, ordered by priority. The first match wins."
+#: dev/pages/PricingPage/index.js:234
+msgid "Low stock, out of stock and backorder alerts"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:116
+#: dev/pages/PricingPage/index.js:239
+msgid "Back in stock alerts"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:117
+msgid "One alert rule with AND / OR conditions"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:118
+#: dev/pages/PricingPage/index.js:284
+msgid "WooCommerce per-product low stock threshold"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:119
-#: dev/pages/PricingPage/index.js:136
-#: dev/pages/PricingPage/index.js:150
-#: dev/pages/PricingPage/index.js:164
-#: dev/pages/PricingPage/index.js:198
-msgid "With Pro"
+#: dev/pages/PricingPage/index.js:249
+msgid "Instant, daily or weekly delivery"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:120
+msgid "Administrator, Shop Manager and 2 extra emails"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:121
+#: dev/pages/PricingPage/index.js:319
+msgid "Email, Slack, Discord and Webhooks"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:122
+#: dev/pages/PricingPage/index.js:324
+msgid "Reports & Analytics add-on"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:123
-msgid "Free: 2 extra emails"
+#: dev/pages/PricingPage/index.js:254
+msgid "Stock dashboard and inventory list"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:124
-msgid "Two people on the email, and one of them is on leave"
+#: dev/pages/PricingPage/index.js:130
+msgid "Free: 1 rule"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:128
-msgid "The alert fires perfectly and lands in an inbox nobody opens until Monday. By then the listing has been out of stock all weekend."
+#: dev/pages/PricingPage/index.js:131
+msgid "One rule for your entire catalogue"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:132
-msgid "Unlimited recipients, any role, and a different list per rule."
+msgid "A threshold of five makes sense for a pallet of mugs and is far too late for the product that carries your month. Free gives you exactly one rule, so one of those two is always wrong."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:136
+msgid "Unlimited rules, ordered by priority. The first match wins."
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:140
+#: dev/pages/PricingPage/index.js:157
+#: dev/pages/PricingPage/index.js:171
+#: dev/pages/PricingPage/index.js:185
+#: dev/pages/PricingPage/index.js:219
+msgid "With Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:144
+msgid "Free: 2 extra emails"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:145
+msgid "Two people on the email, and one of them is on leave"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:149
+msgid "The alert fires perfectly and lands in an inbox nobody opens until Monday. By then the listing has been out of stock all weekend."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:153
+msgid "Unlimited recipients, any role, and a different list per rule."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:161
 msgid "Free: no SMS"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:141
+#: dev/pages/PricingPage/index.js:162
 msgid "You find out from a customer"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:142
+#: dev/pages/PricingPage/index.js:163
 msgid "Email is the wrong channel for the item that just hit zero on your best-selling size. The person who can reorder it has a phone in their pocket, not an inbox open."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:146
+#: dev/pages/PricingPage/index.js:167
 msgid "The Twilio SMS add-on texts whoever is on shift the moment stock hits zero."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:154
-msgid "Free: no log"
+#: dev/pages/PricingPage/index.js:175
+msgid "Free: no log screen"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:155
+#: dev/pages/PricingPage/index.js:176
 msgid "No record of what was ever sent"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:156
+#: dev/pages/PricingPage/index.js:177
 msgid "Something went out of stock quietly and nobody can say whether an alert fired, to whom, or whether it bounced. You are debugging your inventory from memory."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:160
+#: dev/pages/PricingPage/index.js:181
 msgid "Every delivery logged with product, rule, channel and status. Retry or export it."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:168
-msgid "Free: 1 location"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:169
-msgid "Stock per location lives in a spreadsheet"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:173
-msgid "The warehouse is empty while the shop still shows twelve, so the order you accept today becomes the apology you write tomorrow."
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:177
-msgid "A Multi-warehouse add-on that tracks each location and suggests the transfer."
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:181
-msgid "Coming soon to Pro"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:185
-msgid "Free: shared rule"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:186
-msgid "Every stockout is a sale somebody else made"
+#: dev/pages/PricingPage/index.js:189
+msgid "Free: no locations"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:190
-msgid "You already paid for the traffic, the listing and the ad that brought them to the page. The only thing missing was knowing in time."
+msgid "Stock per location lives in a spreadsheet"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:194
+msgid "The warehouse is empty while the shop still shows twelve, so the order you accept today becomes the apology you write tomorrow."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:198
+msgid "A Multi-warehouse add-on that tracks each location and suggests the transfer."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:202
+msgid "Coming soon to Pro"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:206
+msgid "Free: shared rule"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:207
+msgid "Every stockout is a sale somebody else made"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:211
+msgid "You already paid for the traffic, the listing and the ad that brought them to the page. The only thing missing was knowing in time."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:215
 msgid "Separate rules and recipients for the products you cannot afford to miss."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:205
-msgid "Rules and alerts"
+#: dev/pages/PricingPage/index.js:226
+msgid "Detection and alerts"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:208
+#: dev/pages/PricingPage/index.js:229
+msgid "Detects stock changes from any source"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:244
+msgid "One alert per state change, with a cooldown"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:261
+msgid "Rules"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:264
 msgid "Alert rules"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:209
+#: dev/pages/PricingPage/index.js:265
 msgid "1 global fallback"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:210
+#: dev/pages/PricingPage/index.js:266
 msgid "Unlimited, priority-ordered"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:212
-msgid "Email alerts"
+#: dev/pages/PricingPage/index.js:269
+msgid "Scope by all, products or categories"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:214
-#: dev/pages/ProductsPage/index.js:83
-msgid "Per-product thresholds"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:219
+#: dev/pages/PricingPage/index.js:274
 msgid "Scope by tag or variation"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:226
+#: dev/pages/PricingPage/index.js:279
+msgid "AND / OR conditions"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:296
 #: dev/pages/RuleEditPage/index.js:941
 #: dev/pages/RuleEditPage/index.js:1389
 #: dev/pages/RulesPage/index.js:200
 msgid "Recipients"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:230
+#: dev/pages/PricingPage/index.js:299
+msgid "Extra email recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:300
 msgid "Up to 2"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:231
+#: dev/pages/PricingPage/index.js:301
 msgid "Unlimited"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:233
-msgid "Per-rule recipients"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:235
-msgid "Role routing"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:236
-msgid "Admin + Shop Manager"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:237
-msgid "Any role, including custom"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:242
-msgid "Channels and add-ons"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:245
-msgid "Slack, Discord and Webhooks"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:250
-msgid "Reports & Analytics add-on"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:254
-msgid "Twilio SMS add-on"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:256
-msgid "Custom Webhook Events add-on"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:261
-msgid "Multi-warehouse add-on"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:268
-msgid "Logs and support"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:270
-msgid "Notification logs"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:271
-msgid "CSV export of logs"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:272
-msgid "Priority support"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:280
-msgid "What happens to my current setup if I upgrade?"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:284
-msgid "Nothing moves. Pro activates on top of the free plugin — your rule, recipients, thresholds and settings stay exactly where they are, and the limits simply lift."
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:290
-msgid "Do I lose anything if I stop renewing?"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:291
-msgid "Your site keeps working. A lapsed licence stops updates and support, not the plugin — and your rules and logs are yours either way."
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:297
-msgid "Is the free version going away?"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:298
-msgid "No. Email alerts, one rule, and the Slack, Discord, Webhooks and Reports add-ons stay free. Pro is for stores that have outgrown one rule, not a toll gate on the basics."
-msgstr ""
-
 #: dev/pages/PricingPage/index.js:304
-msgid "How long does setup take after I buy?"
+msgid "Role-based recipients"
 msgstr ""
 
 #: dev/pages/PricingPage/index.js:305
+msgid "Admin + Shop Manager"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:306
+msgid "Any role, including custom"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:309
+msgid "Per-rule recipients"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:316
+msgid "Channels and add-ons"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:329
+msgid "Twilio SMS add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:334
+msgid "Custom Webhook Events add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:339
+msgid "Automatic webhook retries"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:344
+msgid "Discord role mention and Slack channel settings"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:354
+msgid "Multi-warehouse add-on"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:361
+msgid "Logs and support"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:364
+msgid "Notification logs"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:369
+msgid "Retry a failed notification"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:374
+msgid "CSV export of logs"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:379
+msgid "Priority support"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:390
+msgid "What happens to my current setup if I upgrade?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:394
+msgid "Nothing moves. Pro activates on top of the free plugin — your rule, recipients, thresholds and settings stay exactly where they are, and the limits simply lift."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:400
+msgid "Do I lose anything if I stop renewing?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:401
+msgid "Everything free keeps working, and your rules, settings and logs are kept. Pro features pause when the licence lapses, and renewing brings them back."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:407
+msgid "Is the free version going away?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:408
+msgid "No. Email alerts, one rule, and the Slack, Discord, Webhooks and Reports add-ons stay free. Pro is for stores that have outgrown one rule, not a toll gate on the basics."
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:414
+msgid "How long does setup take after I buy?"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:415
 msgid "Install the Pro plugin, paste your key into Settings → License, and every locked panel you have already seen becomes live. There is no migration and no re-entering what you built on free."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:311
+#: dev/pages/PricingPage/index.js:421
 msgid "Can I move the licence to another site?"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:315
+#: dev/pages/PricingPage/index.js:425
 msgid "Yes. Deactivate it on the old site and activate it on the new one — the seat is freed immediately, which is what makes the Agency tier practical for client work."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:467
+#: dev/pages/PricingPage/index.js:586
 msgid "One stockout costs you"
 msgstr ""
 
 #. translators: %s: number of orders.
-#: dev/pages/PricingPage/index.js:473
+#: dev/pages/PricingPage/index.js:592
 #, js-format
 msgid "%s lost orders, from one product running out once."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:483
+#: dev/pages/PricingPage/index.js:602
 msgid "Try it with your best seller’s numbers:"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:491
+#: dev/pages/PricingPage/index.js:610
 msgid "Average order value"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:501
+#: dev/pages/PricingPage/index.js:620
 msgid "Orders per day for that product"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:509
+#: dev/pages/PricingPage/index.js:628
 msgid "orders"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:513
+#: dev/pages/PricingPage/index.js:632
 msgid "Days until you notice and restock"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:521
+#: dev/pages/PricingPage/index.js:640
 msgid "days"
 msgstr ""
 
 #. translators: 1: plan name, 2: price, 3: number of orders.
-#: dev/pages/PricingPage/index.js:530
+#: dev/pages/PricingPage/index.js:649
 #, js-format
 msgid "The %1$s licence costs %2$s. It pays for itself after %3$d saved order."
 msgid_plural "The %1$s licence costs %2$s. It pays for itself after %3$d saved orders."
@@ -1884,260 +2042,263 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: plan name, 2: price.
-#: dev/pages/PricingPage/index.js:542
+#: dev/pages/PricingPage/index.js:661
 #, js-format
 msgid "The %1$s licence costs %2$s. Set that against the figure above."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:596
+#: dev/pages/PricingPage/index.js:715
 msgid "Activate Pro"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:600
+#: dev/pages/PricingPage/index.js:719
 msgid "Enter the licence key from your purchase email on the activation screen."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:604
+#: dev/pages/PricingPage/index.js:723
 msgid "Install the Pro plugin from your purchase email first. Its activation screen then asks for the licence key. A site administrator has to do both."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:652
+#: dev/pages/PricingPage/index.js:771
 msgid "Included"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:653
+#: dev/pages/PricingPage/index.js:772
 msgid "Not included"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:679
+#: dev/pages/PricingPage/index.js:798
 msgid "once"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:680
+#: dev/pages/PricingPage/index.js:799
 msgid "/ year"
 msgstr ""
 
 #. translators: %s: plan name.
-#: dev/pages/PricingPage/index.js:686
+#: dev/pages/PricingPage/index.js:805
 #, js-format
 msgid "Get %s"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:719
+#: dev/pages/PricingPage/index.js:838
 msgid "Low Stock Alert Pro"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:722
+#: dev/pages/PricingPage/index.js:841
 msgid "Restock in time."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:724
+#: dev/pages/PricingPage/index.js:843
 msgid "Stop losing sales."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:728
+#: dev/pages/PricingPage/index.js:847
 msgid "Give every product its own alert rule, and get it to the right person before the shelf is empty."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:736
+#: dev/pages/PricingPage/index.js:855
 msgid "Unlimited rules and recipients"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:743
+#: dev/pages/PricingPage/index.js:863
 msgid "SMS alerts with the Twilio add-on"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:750
+#: dev/pages/PricingPage/index.js:871
 msgid "A log of every alert, with retry"
 msgstr ""
 
 #. translators: 1: price, 2: billing period.
-#: dev/pages/PricingPage/index.js:762
+#: dev/pages/PricingPage/index.js:884
 #, js-format
 msgid "Get Pro for %1$s %2$s"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:774
+#: dev/pages/PricingPage/index.js:896
 msgid "Compare plans"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:784
-#: dev/pages/PricingPage/index.js:1282
-msgid "14-day money back"
-msgstr ""
-
-#: dev/pages/PricingPage/index.js:788
+#: dev/pages/PricingPage/index.js:906
 msgid "Keeps your current setup"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:800
+#: dev/pages/PricingPage/index.js:918
 msgid "I already have a key"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:819
+#: dev/pages/PricingPage/index.js:937
 msgid "Pick a licence"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:820
+#: dev/pages/PricingPage/index.js:938
 msgid "Every tier is the same Pro"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:825
+#: dev/pages/PricingPage/index.js:943
 msgid "The only difference is how many sites it covers."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:833
-#: dev/pages/PricingPage/index.js:837
+#: dev/pages/PricingPage/index.js:951
+#: dev/pages/PricingPage/index.js:955
 msgid "How many sites?"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:848
+#: dev/pages/PricingPage/index.js:966
 msgid "Billing cycle"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:855
+#: dev/pages/PricingPage/index.js:973
 msgid "Yearly"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:859
+#: dev/pages/PricingPage/index.js:977
 msgid "Lifetime"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:889
+#: dev/pages/PricingPage/index.js:1007
 msgid "Your pick"
 msgstr ""
 
 #. translators: %s: price per site.
-#: dev/pages/PricingPage/index.js:917
+#: dev/pages/PricingPage/index.js:1035
 #, js-format
 msgid "%s per site"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:923
+#: dev/pages/PricingPage/index.js:1041
 msgid "All Pro features"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:930
+#: dev/pages/PricingPage/index.js:1048
 msgid "Lowest per site"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:946
+#: dev/pages/PricingPage/index.js:1064
 msgid "Pay once. No renewal."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:950
+#: dev/pages/PricingPage/index.js:1068
 msgid "Renews yearly. Cancel whenever you like."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:962
+#: dev/pages/PricingPage/index.js:1080
 msgid "Only a site administrator can buy Pro from this screen."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:971
-msgid "Included in every tier"
+#: dev/pages/PricingPage/index.js:1089
+msgid "Pro adds this to every tier"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:990
+#: dev/pages/PricingPage/index.js:1106
+msgid "Already yours for free"
+msgstr ""
+
+#: dev/pages/PricingPage/index.js:1128
 msgid "Where Free runs out"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:991
+#: dev/pages/PricingPage/index.js:1129
 msgid "What the free version is costing you"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:996
+#: dev/pages/PricingPage/index.js:1134
 msgid "Where the free limits start to matter as a store grows."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1044
+#: dev/pages/PricingPage/index.js:1182
 msgid "Line by line"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1045
+#: dev/pages/PricingPage/index.js:1183
 msgid "Free against Pro"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1047
+#: dev/pages/PricingPage/index.js:1185
 msgid "Where Free does a smaller version of something, it says so rather than showing a cross."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1057
+#: dev/pages/PricingPage/index.js:1195
 msgid "Capability"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1064
+#: dev/pages/PricingPage/index.js:1202
 msgid "Current plan"
 msgstr ""
 
 #. translators: 1: price, 2: billing period.
-#: dev/pages/PricingPage/index.js:1075
+#: dev/pages/PricingPage/index.js:1213
 #, js-format
 msgid "from %1$s %2$s"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1114
-#: dev/pages/PricingPage/index.js:1204
+#: dev/pages/PricingPage/index.js:1255
+#: dev/pages/PricingPage/index.js:1345
 msgid "Choose a plan"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1133
+#: dev/pages/PricingPage/index.js:1274
 msgid "Before you decide"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1134
+#: dev/pages/PricingPage/index.js:1275
 msgid "Questions people ask first"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1153
+#: dev/pages/PricingPage/index.js:1294
 msgid "Still deciding?"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1156
+#: dev/pages/PricingPage/index.js:1297
 msgid "Read how Pro works in the docs, or ask the team that builds the plugin."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1168
+#: dev/pages/PricingPage/index.js:1309
 msgid "Docs"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1190
+#: dev/pages/PricingPage/index.js:1331
 msgid "The next stockout is already on its way"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1196
-msgid "Decide once, and the rules, the recipients and the logs are in place for every one after it. If it is not what you expected, the first fourteen days are on us."
+#: dev/pages/PricingPage/index.js:1337
+msgid "Decide once, and the rules, the recipients and the logs are in place for every one after it."
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1214
+#: dev/pages/PricingPage/index.js:1355
 msgid "Enter a licence key"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1227
+#: dev/pages/PricingPage/index.js:1368
 msgid "Low stock: Oat milk 1L"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1233
+#: dev/pages/PricingPage/index.js:1374
 msgid "4 left · Shop Manager"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1241
+#: dev/pages/PricingPage/index.js:1382
 msgid "Out of stock: Cold brew"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1247
+#: dev/pages/PricingPage/index.js:1388
 msgid "Posted to #stock-room"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1255
+#: dev/pages/PricingPage/index.js:1396
 msgid "Restocked: Cold brew"
 msgstr ""
 
-#: dev/pages/PricingPage/index.js:1261
+#: dev/pages/PricingPage/index.js:1402
 msgid "Alert closed · 24 units in"
 msgstr ""
 
 #: dev/pages/ProductsPage/index.js:47
 msgid "Select all products on this page"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:83
+msgid "Per-product thresholds"
 msgstr ""
 
 #: dev/pages/ProductsPage/index.js:84
@@ -2149,105 +2310,109 @@ msgid "Thresholds are stored in WooCommerce’s own field, so they also show on 
 msgstr ""
 
 #: dev/pages/ProductsPage/index.js:104
-#: dev/pages/ProductsPage/index.js:160
+#: dev/pages/ProductsPage/index.js:164
 msgid "State"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:130
-#: dev/pages/ProductsPage/index.js:400
+#: dev/pages/ProductsPage/index.js:134
+#: dev/pages/ProductsPage/index.js:404
 msgid "Rule default"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:159
+#: dev/pages/ProductsPage/index.js:163
 msgid "Matched rule"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:161
-#: dev/pages/ProductsPage/index.js:283
+#: dev/pages/ProductsPage/index.js:165
+#: dev/pages/ProductsPage/index.js:287
 msgid "Watching"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:199
+#: dev/pages/ProductsPage/index.js:203
 msgid "Stock state"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:207
+#: dev/pages/ProductsPage/index.js:211
 msgid "All stock states"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:236
+#: dev/pages/ProductsPage/index.js:240
 msgid "Done"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:237
+#: dev/pages/ProductsPage/index.js:241
 msgid "Bulk edit thresholds"
 msgstr ""
 
 #. translators: %d: number of selected products.
-#: dev/pages/ProductsPage/index.js:248
+#: dev/pages/ProductsPage/index.js:252
 #, js-format
 msgid "%d product selected"
 msgid_plural "%d products selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dev/pages/ProductsPage/index.js:263
+#: dev/pages/ProductsPage/index.js:267
 msgid "Set threshold"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:297
+#: dev/pages/ProductsPage/index.js:274
+msgid "e.g. 8"
+msgstr ""
+
+#: dev/pages/ProductsPage/index.js:301
 msgid "Leave unchanged"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:303
+#: dev/pages/ProductsPage/index.js:307
 msgid "Watch"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:306
+#: dev/pages/ProductsPage/index.js:310
 msgid "Mute"
 msgstr ""
 
 #. translators: %d: number of selected products.
-#: dev/pages/ProductsPage/index.js:321
+#: dev/pages/ProductsPage/index.js:325
 #, js-format
 msgid "Apply to %d"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:324
+#: dev/pages/ProductsPage/index.js:328
 msgid "Applying…"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:337
+#: dev/pages/ProductsPage/index.js:341
 msgid "A blank threshold inherits the rule that matches the product. Values here override it for that product only, and are stored in WooCommerce’s own low-stock field — so they also appear on the product edit screen."
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:352
+#: dev/pages/ProductsPage/index.js:356
 msgid "No products match"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:356
+#: dev/pages/ProductsPage/index.js:360
 msgid "Only products that manage stock appear here. Try clearing the filters."
 msgstr ""
 
 #. translators: %s: product name.
-#: dev/pages/ProductsPage/index.js:379
+#: dev/pages/ProductsPage/index.js:383
 #, js-format
 msgid "Select %s"
 msgstr ""
 
 #. translators: %s: product name.
-#: dev/pages/ProductsPage/index.js:406
+#: dev/pages/ProductsPage/index.js:410
 #, js-format
 msgid "Threshold for %s"
 msgstr ""
 
 #. translators: %s: product name.
-#: dev/pages/ProductsPage/index.js:440
+#: dev/pages/ProductsPage/index.js:444
 #, js-format
 msgid "Watch %s"
 msgstr ""
 
-#: dev/pages/ProductsPage/index.js:469
+#: dev/pages/ProductsPage/index.js:473
 msgid "Select all on this page"
 msgstr ""
 
@@ -2350,10 +2515,6 @@ msgstr ""
 
 #: dev/pages/RuleEditPage/index.js:73
 msgid "Price"
-msgstr ""
-
-#: dev/pages/RuleEditPage/index.js:78
-msgid "Stock status"
 msgstr ""
 
 #: dev/pages/RuleEditPage/index.js:83
@@ -3063,6 +3224,52 @@ msgstr ""
 msgid "Installed"
 msgstr ""
 
+#: dev/redux/Slices/addonsSlice/addonsSlice.js:45
+msgid "Add-on activated."
+msgstr ""
+
+#: dev/redux/Slices/addonsSlice/addonsSlice.js:46
+msgid "Add-on deactivated."
+msgstr ""
+
+#: dev/redux/Slices/logsSlice/logsSlice.js:37
+msgid "Notification re-sent."
+msgstr ""
+
+#. translators: %d: number of exported rows.
+#: dev/redux/Slices/logsSlice/logsSlice.js:84
+#, js-format
+msgid "Exported %d row."
+msgid_plural "Exported %d rows."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of updated products.
+#: dev/redux/Slices/productsSlice/productsSlice.js:37
+#, js-format
+msgid "Updated %d product."
+msgid_plural "Updated %d products."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: email address.
+#: dev/redux/Slices/rolesSlice/rolesSlice.js:36
+#, js-format
+msgid "Test alert sent to %s."
+msgstr ""
+
+#: dev/redux/Slices/rulesSlice/rulesSlice.js:36
+msgid "Rule updated."
+msgstr ""
+
+#: dev/redux/Slices/rulesSlice/rulesSlice.js:37
+msgid "Rule created."
+msgstr ""
+
+#: dev/redux/Slices/rulesSlice/rulesSlice.js:58
+msgid "Rule deleted."
+msgstr ""
+
 #: dev/redux/Slices/settingsSlice/settingsSlice.js:43
 msgid "Settings saved."
 msgstr ""
@@ -3075,54 +3282,58 @@ msgstr ""
 msgid "Healthy"
 msgstr ""
 
-#: dev/utils/helper.js:149
+#: dev/utils/helper.js:165
+msgid "In stock"
+msgstr ""
+
+#: dev/utils/helper.js:174
 msgid "Sent"
 msgstr ""
 
-#: dev/utils/helper.js:150
+#: dev/utils/helper.js:175
 msgid "Failed"
 msgstr ""
 
-#: dev/utils/helper.js:151
+#: dev/utils/helper.js:176
 msgid "Pending"
 msgstr ""
 
-#: dev/utils/helper.js:184
+#: dev/utils/helper.js:209
 msgid "Stock change"
 msgstr ""
 
-#: dev/utils/helper.js:185
+#: dev/utils/helper.js:210
 msgid "Order paid"
 msgstr ""
 
-#: dev/utils/helper.js:186
+#: dev/utils/helper.js:211
 msgid "Order refunded"
 msgstr ""
 
-#: dev/utils/helper.js:187
+#: dev/utils/helper.js:212
 msgid "Manual"
 msgstr ""
 
-#: dev/utils/helper.js:188
+#: dev/utils/helper.js:213
 msgid "Scheduled check"
 msgstr ""
 
-#: dev/utils/helper.js:189
+#: dev/utils/helper.js:214
 msgid "Product import"
 msgstr ""
 
-#: dev/utils/helper.js:197
+#: dev/utils/helper.js:222
 msgid "No cooldown"
 msgstr ""
 
-#: dev/utils/helper.js:198
+#: dev/utils/helper.js:223
 msgid "1 hour"
 msgstr ""
 
-#: dev/utils/helper.js:199
+#: dev/utils/helper.js:224
 msgid "6 hours"
 msgstr ""
 
-#: dev/utils/helper.js:200
+#: dev/utils/helper.js:225
 msgid "24 hours"
 msgstr ""

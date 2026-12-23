@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { _n, sprintf } from '@wordpress/i18n';
 import { API, route, resolveError, readPagination } from '@Utils/helper';
 import { showNotification } from '../notificationSlice/notificationSlice';
 
@@ -31,7 +32,16 @@ export const bulkUpdateProducts = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: `Updated ${ data.updated } products.`,
+					message: sprintf(
+						/* translators: %d: number of updated products. */
+						_n(
+							'Updated %d product.',
+							'Updated %d products.',
+							data.updated,
+							'wc-low-stock-alert'
+						),
+						data.updated
+					),
 				} )
 			);
 

@@ -1,10 +1,10 @@
 <?php
 /**
- * /stats — dashboard cards, chart series and top products.
+ * /stats — dashboard cards, chart series, stock position and inventory list.
  *
- * Everything here is DERIVED. There is no rollup table: the aggregation is one
- * GROUP BY over a composite index, cached for fifteen minutes and invalidated
- * on write. Add a rollup only if a real install proves the query is slow, and
+ * Everything here is DERIVED. There is no rollup table: the log figures are
+ * GROUP BY queries over a composite index and the stock figures come from
+ * Stock_Snapshot, both cached for fifteen minutes and invalidated on write. Add a rollup only if a real install proves the query is slow, and
  * record that evidence when you do.
  *
  * @package WC_Low_Stock_Alert
@@ -12,7 +12,10 @@
 
 namespace LSAW\Rest;
 
+use LSAW\Domain\Stock\State_Classifier;
+use LSAW\Domain\Stock\Stock_Snapshot;
 use LSAW\Logging\Log_Repository;
+use LSAW\Support\Options;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -23,9 +26,16 @@ class Stats_Controller extends Rest_Controller {
 	/** @var Log_Repository */
 	private $logs;
 
-	public function __construct( Log_Repository $logs ) {
+	/** @var Stock_Snapshot */
+	private $snapshot;
+
+	/** How many products the "needs attention" list shows. */
+	const ATTENTION_LIMIT = 5;
+
+	public function __construct( Log_Repository $logs, Stock_Snapshot $snapshot ) {
 		parent::__construct();
-		$this->logs = $logs;
+		$this->logs     = $logs;
+		$this->snapshot = $snapshot;
 	}
 
 	public function register_routes() {
@@ -43,6 +53,39 @@ class Stats_Controller extends Rest_Controller {
 							'default' => 7,
 							'enum'    => array( 7, 30, 90 ),
 						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/stats/inventory',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'inventory' ),
+					'permission_callback' => array( $this, 'permission_check' ),
+					'args'                => array_merge(
+						$this->pagination_args(),
+						array(
+							'status' => array(
+								'type'    => 'string',
+								'default' => '',
+								'enum'    => array(
+									'',
+									State_Classifier::IN_STOCK,
+									State_Classifier::LOW_STOCK,
+									State_Classifier::OUT_OF_STOCK,
+									State_Classifier::ON_BACKORDER,
+								),
+							),
+							'q'      => array(
+								'type'              => 'string',
+								'default'           => '',
+								'sanitize_callback' => 'sanitize_text_field',
+							),
+						)
 					),
 				),
 			)
@@ -66,8 +109,17 @@ class Stats_Controller extends Rest_Controller {
 			$totals[ $row['status'] ] = (int) $row['c'];
 		}
 
-		$series = $this->bucket( $stats['rows'], $range );
-		$counts = $this->live_stock_counts();
+		$trend  = $this->logs->trend( $range );
+		$series = $this->bucket( $stats['rows'], $trend['sent_by_day'], $range );
+		$counts = $this->snapshot->counts();
+
+		/*
+		 * A comparison is only honest when the log still holds the whole of the
+		 * earlier window; retention would otherwise make every period look like
+		 * growth.
+		 */
+		$retention = (int) Options::get( 'advanced.log_retention_days', 30 );
+		$previous  = ( $retention > 0 && $retention < 2 * $range ) ? null : $trend['previous'];
 
 		$alerts = 0;
 		foreach ( $series as $bucket ) {
@@ -85,6 +137,9 @@ class Stats_Controller extends Rest_Controller {
 					'failed'       => $totals['failed'],
 					'pending'      => $totals['pending'],
 				),
+				'previous'     => $previous,
+				'stock'        => $counts,
+				'attention'    => $this->attention(),
 				'series'       => $series,
 				'top_products' => $stats['top_products'],
 			)
@@ -92,14 +147,91 @@ class Stats_Controller extends Rest_Controller {
 	}
 
 	/**
+	 * The inventory table: filtered and paginated here, never in the browser.
+	 *
+	 * @param \WP_REST_Request $request Incoming request.
+	 * @return \WP_REST_Response
+	 */
+	public function inventory( $request ) {
+		$status   = (string) $request->get_param( 'status' );
+		$q        = (string) $request->get_param( 'q' );
+		$page     = (int) $request->get_param( 'page' );
+		$per_page = (int) $request->get_param( 'per_page' );
+
+		$rows = array_filter(
+			$this->snapshot->rows(),
+			static function ( array $row ) use ( $status, $q ) {
+				if ( '' !== $status && $row['state'] !== $status ) {
+					return false;
+				}
+
+				return '' === $q
+					|| false !== stripos( $row['name'], $q )
+					|| false !== stripos( $row['sku'], $q );
+			}
+		);
+
+		$items = array_map(
+			array( $this, 'present' ),
+			array_slice( array_values( $rows ), ( $page - 1 ) * $per_page, $per_page )
+		);
+
+		return $this->paginate(
+			rest_ensure_response(
+				array(
+					'items'  => $items,
+					'counts' => $this->snapshot->counts(),
+				)
+			),
+			count( $rows ),
+			$per_page
+		);
+	}
+
+	/**
+	 * Products that are not healthy, worst first.
+	 */
+	private function attention(): array {
+		$rows = array_filter(
+			$this->snapshot->rows(),
+			static function ( array $row ) {
+				return State_Classifier::IN_STOCK !== $row['state'];
+			}
+		);
+
+		return array_map( array( $this, 'present' ), array_slice( array_values( $rows ), 0, self::ATTENTION_LIMIT ) );
+	}
+
+	/**
+	 * Add what only the rows actually on screen need.
+	 *
+	 * @param array $row Snapshot row.
+	 */
+	private function present( array $row ): array {
+		$product = wc_get_product( $row['id'] );
+		$parent  = $product && $product->get_parent_id() ? $product->get_parent_id() : $row['id'];
+		$terms   = get_the_terms( $parent, 'product_cat' );
+		$image   = $product ? wp_get_attachment_image_url( (int) $product->get_image_id(), 'thumbnail' ) : '';
+
+		$row['image']    = $image ? $image : ( function_exists( 'wc_placeholder_img_src' ) ? wc_placeholder_img_src( 'thumbnail' ) : '' );
+		$row['category'] = is_array( $terms ) ? implode( ', ', wp_list_pluck( $terms, 'name' ) ) : '';
+		$row['category'] = wp_specialchars_decode( $row['category'], ENT_QUOTES );
+		// A variation is edited on its parent's screen.
+		$row['edit_url'] = (string) get_edit_post_link( $parent, 'raw' );
+
+		return $row;
+	}
+
+	/**
 	 * Bucket daily counts into what each range's chart draws: 7 days is daily,
 	 * 30 days is 5-day blocks, 90 days is half-month blocks.
 	 *
-	 * @param array $rows  Daily GROUP BY output.
-	 * @param int   $range Range in days.
-	 * @return array<int,array{label:string,low:int,out:int,back:int}>
+	 * @param array              $rows  Daily GROUP BY output.
+	 * @param array<string,int>  $sent  Successful deliveries keyed by day.
+	 * @param int                $range Range in days.
+	 * @return array<int,array{label:string,low:int,out:int,back:int,sent:int}>
 	 */
-	private function bucket( array $rows, int $range ): array {
+	private function bucket( array $rows, array $sent, int $range ): array {
 		$by_day = array();
 
 		foreach ( $rows as $row ) {
@@ -130,10 +262,13 @@ class Stats_Controller extends Rest_Controller {
 				'low'  => 0,
 				'out'  => 0,
 				'back' => 0,
+				'sent' => 0,
 			);
 
 			for ( $i = 0; $i < $size; $i++ ) {
 				$day = gmdate( 'Y-m-d', strtotime( '+' . $i . ' days', $start ) );
+
+				$totals['sent'] += $sent[ $day ] ?? 0;
 
 				if ( isset( $by_day[ $day ] ) ) {
 					$totals['low']  += $by_day[ $day ]['low'];
@@ -143,7 +278,7 @@ class Stats_Controller extends Rest_Controller {
 			}
 
 			$buckets[] = array_merge(
-				array( 'label' => 1 === $size ? gmdate( 'D', $start ) : gmdate( 'M j', $start ) ),
+				array( 'label' => date_i18n( 1 === $size ? 'D' : 'M j', $start ) ),
 				$totals
 			);
 		}
@@ -168,79 +303,5 @@ class Stats_Controller extends Rest_Controller {
 		}
 
 		return null;
-	}
-
-	/**
-	 * The two stock cards describe the store's CURRENT state, so they are live
-	 * counts rather than log aggregates — a store that fixed its stock this
-	 * morning should not still read as having 18 low products.
-	 *
-	 * @return array{low_stock:int,out_of_stock:int}
-	 */
-	private function live_stock_counts(): array {
-		if ( ! function_exists( 'wc_get_products' ) ) {
-			return array(
-				'low_stock'    => 0,
-				'out_of_stock' => 0,
-			);
-		}
-
-		$types = \LSAW\Support\Product_Query::stock_types();
-
-		/*
-		 * Both cards are filtered to stock-managed products on purpose. Stock_Watcher
-		 * refuses to evaluate anything that is not managing stock, so a product
-		 * outside that set can never produce an alert — counting it here made the
-		 * dashboard claim stock problems the rest of the plugin was blind to.
-		 *
-		 * `type` matters just as much: without it wc_get_products() returns no
-		 * variations at all, which is what made the low-stock card read 0 on a
-		 * store whose stock is managed per variation.
-		 */
-		$out = wc_get_products(
-			array(
-				'limit'        => -1,
-				'return'       => 'ids',
-				'status'       => 'publish',
-				'type'         => $types,
-				'manage_stock' => true,
-				'stock_status' => 'outofstock',
-			)
-		);
-
-		$managed = wc_get_products(
-			array(
-				'limit'        => -1,
-				'return'       => 'ids',
-				'status'       => 'publish',
-				'type'         => $types,
-				'manage_stock' => true,
-				'stock_status' => 'instock',
-			)
-		);
-
-		$threshold = \LSAW\Support\Options::global_threshold();
-		$low       = 0;
-
-		foreach ( (array) $managed as $id ) {
-			$product = wc_get_product( $id );
-
-			if ( ! $product ) {
-				continue;
-			}
-
-			$stock     = $product->get_stock_quantity();
-			$override  = $product->get_low_stock_amount();
-			$effective = ( '' === $override || null === $override ) ? $threshold : (int) $override;
-
-			if ( null !== $stock && $stock > 0 && $stock <= $effective ) {
-				++$low;
-			}
-		}
-
-		return array(
-			'low_stock'    => $low,
-			'out_of_stock' => count( (array) $out ),
-		);
 	}
 }

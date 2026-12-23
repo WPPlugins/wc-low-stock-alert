@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { API, route, resolveError, readPagination } from '@Utils/helper';
 import { showNotification } from '../notificationSlice/notificationSlice';
 
@@ -33,7 +34,7 @@ export const retryLog = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: 'Notification re-sent.',
+					message: __( 'Notification re-sent.', 'wc-low-stock-alert' ),
 				} )
 			);
 			return data;
@@ -78,7 +79,16 @@ export const exportLogs = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: `Exported ${ data.rows } rows.`,
+					message: sprintf(
+						/* translators: %d: number of exported rows. */
+						_n(
+							'Exported %d row.',
+							'Exported %d rows.',
+							data.rows,
+							'wc-low-stock-alert'
+						),
+						data.rows
+					),
 				} )
 			);
 

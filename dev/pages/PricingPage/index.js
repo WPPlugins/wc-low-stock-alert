@@ -10,7 +10,6 @@ import {
 	LuLifeBuoy,
 	LuPlus,
 	LuRefreshCw,
-	LuShieldCheck,
 	LuShoppingCart,
 	LuSlidersHorizontal,
 	LuSmartphone,
@@ -27,6 +26,7 @@ import {
 	currencySymbol,
 	imagesUrl,
 	upgradeUrl,
+	utmLink,
 } from '@Utils/helper';
 import { readLicense } from '@Utils/license';
 
@@ -43,8 +43,14 @@ import { readLicense } from '@Utils/license';
 /** Licences are sold in US dollars, whatever currency the store trades in. */
 const LICENCE_CURRENCY = { code: 'USD', symbol: '$' };
 
-const DOCS_URL = 'https://wordpress.org/plugins/wc-low-stock-alert/#developers';
-const SUPPORT_URL = 'https://wordpress.org/support/plugin/wc-low-stock-alert/';
+const DOCS_URL = utmLink(
+	'https://lowstock.vercel.app/documentation/installation/',
+	'pricing-docs'
+);
+const SUPPORT_URL = utmLink(
+	'https://wordpress.org/support/plugin/wc-low-stock-alert/',
+	'pricing-support'
+);
 
 /**
  * The paid tiers. Prices are placeholders until the store is live. The Lifetime
@@ -95,11 +101,26 @@ const siteCount = ( n ) =>
 
 const INCLUDED = () => [
 	__( 'Unlimited alert rules, priority-ordered', 'wc-low-stock-alert' ),
-	__( 'Unlimited recipients and per-rule routing', 'wc-low-stock-alert' ),
-	__( 'Per-product thresholds and muting', 'wc-low-stock-alert' ),
+	__( 'Rules scoped by tag or single variation', 'wc-low-stock-alert' ),
+	__( 'Products screen: bulk thresholds and muting', 'wc-low-stock-alert' ),
+	__( 'Any role, unlimited and per-rule recipients', 'wc-low-stock-alert' ),
 	__( 'Notification logs with retry and CSV export', 'wc-low-stock-alert' ),
 	__( 'Twilio SMS and Custom Webhook Events add-ons', 'wc-low-stock-alert' ),
+	__( 'Webhook retries, Discord mentions, Slack channel and prefix', 'wc-low-stock-alert' ),
+	__( 'CSV attached to the report email', 'wc-low-stock-alert' ),
 	__( 'Updates and priority support', 'wc-low-stock-alert' ),
+];
+
+const ALREADY_FREE = () => [
+	__( 'Low stock, out of stock and backorder alerts', 'wc-low-stock-alert' ),
+	__( 'Back in stock alerts', 'wc-low-stock-alert' ),
+	__( 'One alert rule with AND / OR conditions', 'wc-low-stock-alert' ),
+	__( 'WooCommerce per-product low stock threshold', 'wc-low-stock-alert' ),
+	__( 'Instant, daily or weekly delivery', 'wc-low-stock-alert' ),
+	__( 'Administrator, Shop Manager and 2 extra emails', 'wc-low-stock-alert' ),
+	__( 'Email, Slack, Discord and Webhooks', 'wc-low-stock-alert' ),
+	__( 'Reports & Analytics add-on', 'wc-low-stock-alert' ),
+	__( 'Stock dashboard and inventory list', 'wc-low-stock-alert' ),
 ];
 
 /** Each Free limit, what it costs, and what Pro does about it. */
@@ -151,7 +172,7 @@ const PAINS = () => [
 	},
 	{
 		icon: LuFileText,
-		limit: __( 'Free: no log', 'wc-low-stock-alert' ),
+		limit: __( 'Free: no log screen', 'wc-low-stock-alert' ),
 		title: __( 'No record of what was ever sent', 'wc-low-stock-alert' ),
 		body: __(
 			'Something went out of stock quietly and nobody can say whether an alert fired, to whom, or whether it bounced. You are debugging your inventory from memory.',
@@ -165,7 +186,7 @@ const PAINS = () => [
 	},
 	{
 		icon: LuWarehouse,
-		limit: __( 'Free: 1 location', 'wc-low-stock-alert' ),
+		limit: __( 'Free: no locations', 'wc-low-stock-alert' ),
 		title: __(
 			'Stock per location lives in a spreadsheet',
 			'wc-low-stock-alert'
@@ -202,21 +223,70 @@ const PAINS = () => [
 /** The tier matrix, mirroring the limits the PHP enforces. */
 const MATRIX = () => [
 	{
-		group: __( 'Rules and alerts', 'wc-low-stock-alert' ),
+		group: __( 'Detection and alerts', 'wc-low-stock-alert' ),
+		rows: [
+			[
+				__( 'Detects stock changes from any source', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'Low stock, out of stock and backorder alerts', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'Back in stock alerts', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'One alert per state change, with a cooldown', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'Instant, daily or weekly delivery', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'Stock dashboard and inventory list', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+		],
+	},
+	{
+		group: __( 'Rules', 'wc-low-stock-alert' ),
 		rows: [
 			[
 				__( 'Alert rules', 'wc-low-stock-alert' ),
 				__( '1 global fallback', 'wc-low-stock-alert' ),
 				__( 'Unlimited, priority-ordered', 'wc-low-stock-alert' ),
 			],
-			[ __( 'Email alerts', 'wc-low-stock-alert' ), true, true ],
 			[
-				__( 'Per-product thresholds', 'wc-low-stock-alert' ),
-				false,
+				__( 'Scope by all, products or categories', 'wc-low-stock-alert' ),
+				true,
 				true,
 			],
 			[
 				__( 'Scope by tag or variation', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'AND / OR conditions', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'WooCommerce per-product low stock threshold', 'wc-low-stock-alert' ),
+				true,
+				true,
+			],
+			[
+				__( 'Products screen: bulk thresholds and muting', 'wc-low-stock-alert' ),
 				false,
 				true,
 			],
@@ -226,15 +296,19 @@ const MATRIX = () => [
 		group: __( 'Recipients', 'wc-low-stock-alert' ),
 		rows: [
 			[
-				__( 'Extra recipients', 'wc-low-stock-alert' ),
+				__( 'Extra email recipients', 'wc-low-stock-alert' ),
 				__( 'Up to 2', 'wc-low-stock-alert' ),
 				__( 'Unlimited', 'wc-low-stock-alert' ),
 			],
-			[ __( 'Per-rule recipients', 'wc-low-stock-alert' ), false, true ],
 			[
-				__( 'Role routing', 'wc-low-stock-alert' ),
+				__( 'Role-based recipients', 'wc-low-stock-alert' ),
 				__( 'Admin + Shop Manager', 'wc-low-stock-alert' ),
 				__( 'Any role, including custom', 'wc-low-stock-alert' ),
+			],
+			[
+				__( 'Per-rule recipients', 'wc-low-stock-alert' ),
+				false,
+				true,
 			],
 		],
 	},
@@ -242,7 +316,7 @@ const MATRIX = () => [
 		group: __( 'Channels and add-ons', 'wc-low-stock-alert' ),
 		rows: [
 			[
-				__( 'Slack, Discord and Webhooks', 'wc-low-stock-alert' ),
+				__( 'Email, Slack, Discord and Webhooks', 'wc-low-stock-alert' ),
 				true,
 				true,
 			],
@@ -251,9 +325,28 @@ const MATRIX = () => [
 				true,
 				true,
 			],
-			[ __( 'Twilio SMS add-on', 'wc-low-stock-alert' ), false, true ],
+			[
+				__( 'Twilio SMS add-on', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
 			[
 				__( 'Custom Webhook Events add-on', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'Automatic webhook retries', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'Discord role mention and Slack channel settings', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'CSV attached to the report email', 'wc-low-stock-alert' ),
 				false,
 				true,
 			],
@@ -267,9 +360,26 @@ const MATRIX = () => [
 	{
 		group: __( 'Logs and support', 'wc-low-stock-alert' ),
 		rows: [
-			[ __( 'Notification logs', 'wc-low-stock-alert' ), false, true ],
-			[ __( 'CSV export of logs', 'wc-low-stock-alert' ), false, true ],
-			[ __( 'Priority support', 'wc-low-stock-alert' ), false, true ],
+			[
+				__( 'Notification logs', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'Retry a failed notification', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'CSV export of logs', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
+			[
+				__( 'Priority support', 'wc-low-stock-alert' ),
+				false,
+				true,
+			],
 		],
 	},
 ];
@@ -289,7 +399,7 @@ const FAQS = () => [
 	{
 		q: __( 'Do I lose anything if I stop renewing?', 'wc-low-stock-alert' ),
 		a: __(
-			'Your site keeps working. A lapsed licence stops updates and support, not the plugin — and your rules and logs are yours either way.',
+			'Everything free keeps working, and your rules, settings and logs are kept. Pro features pause when the licence lapses, and renewing brings them back.',
 			'wc-low-stock-alert'
 		),
 	},
@@ -403,6 +513,15 @@ const SectionHead = ( { id, kicker, title, children } ) => (
 		<h2 id={ id }>{ title }</h2>
 		{ children && <p>{ children }</p> }
 	</div>
+);
+
+/** Says which edition a feature belongs to. */
+const Tag = ( { pro = false } ) => (
+	<span className={ `lsaw-up__tag${ pro ? ' lsaw-up__tag--pro' : '' }` }>
+		{ pro
+			? __( 'Pro', 'wc-low-stock-alert' )
+			: __( 'Free', 'wc-low-stock-alert' ) }
+	</span>
 );
 
 const Tick = () => (
@@ -737,6 +856,7 @@ const PricingPage = () => {
 								'Unlimited rules and recipients',
 								'wc-low-stock-alert'
 							) }
+							<Tag pro />
 						</li>
 						<li>
 							<Tick />
@@ -744,6 +864,7 @@ const PricingPage = () => {
 								'SMS alerts with the Twilio add-on',
 								'wc-low-stock-alert'
 							) }
+							<Tag pro />
 						</li>
 						<li>
 							<Tick />
@@ -751,6 +872,7 @@ const PricingPage = () => {
 								'A log of every alert, with retry',
 								'wc-low-stock-alert'
 							) }
+							<Tag pro />
 						</li>
 					</ul>
 					<div className="lsaw-up__actions">
@@ -779,10 +901,6 @@ const PricingPage = () => {
 						/>
 					</div>
 					<p className="lsaw-up__assure">
-						<span>
-							<LuShieldCheck size={ 15 } aria-hidden="true" />
-							{ __( '14-day money back', 'wc-low-stock-alert' ) }
-						</span>
 						<span>
 							<LuRefreshCw size={ 15 } aria-hidden="true" />
 							{ __(
@@ -968,13 +1086,33 @@ const PricingPage = () => {
 
 				<div className="lsaw-up__included">
 					<h3>
-						{ __( 'Included in every tier', 'wc-low-stock-alert' ) }
+						{ __( 'Pro adds this to every tier', 'wc-low-stock-alert' ) }
 					</h3>
 					<ul>
 						{ INCLUDED().map( ( item ) => (
 							<li key={ item }>
 								<Tick />
-								{ item }
+								<span>
+									{ item }
+									<Tag pro />
+								</span>
+							</li>
+						) ) }
+					</ul>
+				</div>
+
+				<div className="lsaw-up__included lsaw-up__included--free">
+					<h3>
+						{ __( 'Already yours for free', 'wc-low-stock-alert' ) }
+					</h3>
+					<ul>
+						{ ALREADY_FREE().map( ( item ) => (
+							<li key={ item }>
+								<Tick />
+								<span>
+									{ item }
+									<Tag />
+								</span>
 							</li>
 						) ) }
 					</ul>
@@ -1093,7 +1231,10 @@ const PricingPage = () => {
 								</tr>
 								{ rows.map( ( [ label, free, pro ] ) => (
 									<tr key={ label }>
-										<th scope="row">{ label }</th>
+										<th scope="row">
+											{ label }
+											<Tag pro={ false === free } />
+										</th>
 										<td>
 											<Cell value={ free } />
 										</td>
@@ -1194,7 +1335,7 @@ const PricingPage = () => {
 					</h2>
 					<p>
 						{ __(
-							'Decide once, and the rules, the recipients and the logs are in place for every one after it. If it is not what you expected, the first fourteen days are on us.',
+							'Decide once, and the rules, the recipients and the logs are in place for every one after it.',
 							'wc-low-stock-alert'
 						) }
 					</p>
@@ -1277,10 +1418,6 @@ const PricingPage = () => {
 							{ price( choice.price[ cycle ] ) } { period }
 						</span>
 					</p>
-					<span className="lsaw-up__bar-note">
-						<LuShieldCheck size={ 16 } aria-hidden="true" />
-						{ __( '14-day money back', 'wc-low-stock-alert' ) }
-					</span>
 					<Button
 						{ ...buyProps( choice.id, cycle ) }
 						className="lsaw-up__btn"

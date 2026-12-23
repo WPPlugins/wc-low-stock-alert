@@ -304,6 +304,62 @@ class Log_Repository {
 	}
 
 	/**
+	 * Deliveries per day, and the totals of the equally long window before the
+	 * current one, for the dashboard's sparklines and trend figures.
+	 *
+	 * @param int $days Range in days.
+	 * @return array{sent_by_day:array<string,int>,previous:array{alerts:int,sent:int}}
+	 */
+	public function trend( int $days ): array {
+		global $wpdb;
+
+		$cached = Cache::get( 'stats', 'trend_' . $days );
+		if ( false !== $cached ) {
+			return $cached;
+		}
+
+		$now   = time() + (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS );
+		$since = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $days . ' days', $now ) );
+		$prior = gmdate( 'Y-m-d H:i:s', strtotime( '-' . ( 2 * $days ) . ' days', $now ) );
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table; the name is built here, never from input.
+		$daily = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT DATE(created_at) AS d, COUNT(*) AS c FROM {$this->table()}
+				 WHERE created_at >= %s AND status = 'sent' AND trigger_source <> 'manual'
+				 GROUP BY d",
+				$since
+			),
+			ARRAY_A
+		);
+
+		$previous = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT COUNT(DISTINCT product_id, alert_type, DATE_FORMAT(created_at, '%%Y-%%m-%%d %%H:%%i')) AS alerts,
+				        SUM(status = 'sent') AS sent
+				 FROM {$this->table()}
+				 WHERE created_at >= %s AND created_at < %s AND trigger_source <> 'manual'",
+				$prior,
+				$since
+			),
+			ARRAY_A
+		);
+		// phpcs:enable
+
+		$result = array(
+			'sent_by_day' => array_map( 'intval', wp_list_pluck( (array) $daily, 'c', 'd' ) ),
+			'previous'    => array(
+				'alerts' => (int) ( $previous['alerts'] ?? 0 ),
+				'sent'   => (int) ( $previous['sent'] ?? 0 ),
+			),
+		);
+
+		Cache::set( 'stats', 'trend_' . $days, $result, 15 * MINUTE_IN_SECONDS );
+
+		return $result;
+	}
+
+	/**
 	 * Delete rows older than $days, in one bounded batch.
 	 *
 	 * @param int $days  Retention window.

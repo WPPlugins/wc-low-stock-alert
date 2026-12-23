@@ -2,9 +2,9 @@
 Contributors: tarikulalways
 Tags: woocommerce, low stock, stock alert, out of stock, inventory
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,13 @@ WooCommerce low stock and out of stock alerts by email, Slack, Discord or webhoo
 
 == Description ==
 
+https://www.youtube.com/watch?v=nQrvRRpEObw
+
 **Low Stock Alert for WooCommerce** watches your inventory and tells the right people when a product is running low, sells out or goes on backorder, so you can restock before you lose the sale.
 
 It does not send the same warning again and again. An alert goes out when a product **crosses** into a new stock state, then a cooldown keeps it quiet.
 
-🌐 [Website](https://lowstock.vercel.app/) · 📖 [Documentation](https://lowstock.vercel.app/documentation/) · 💬 [Support](https://wordpress.org/support/plugin/wc-low-stock-alert/) · ⭐ [Pro plans](https://lowstock.vercel.app/pricing/)
+🌐 [Website](https://lowstock.vercel.app/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=website) · 📖 [Documentation](https://lowstock.vercel.app/documentation/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=documentation) · 💬 [Support](https://wordpress.org/support/plugin/wc-low-stock-alert/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=support) · ⭐ [Pro plans](https://lowstock.vercel.app/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=pricing)
 
 ### 🎯 Why store owners use it
 
@@ -56,7 +58,7 @@ It does not send the same warning again and again. An alert goes out when a prod
 
 ### 🚀 Pro features
 
-Pro is a separate plugin that runs on top of the free one. [See Pro plans](https://lowstock.vercel.app/pricing/).
+Pro is a separate plugin that runs on top of the free one. [See Pro plans](https://lowstock.vercel.app/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=pricing).
 
 * Unlimited alert rules, ordered by priority
 * Rules for tags and single variations
@@ -87,7 +89,7 @@ Pro is a separate plugin that runs on top of the free one. [See Pro plans](https
 2. Under **Notifications**, choose who should receive alerts.
 3. Under **Alert Rules**, set your threshold and channels.
 
-WooCommerce must be installed and active. See the [quick start guide](https://lowstock.vercel.app/documentation/quick-start/) for more.
+WooCommerce must be installed and active. See the [quick start guide](https://lowstock.vercel.app/documentation/quick-start/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=quick-start) for more.
 
 == Frequently Asked Questions ==
 
@@ -157,14 +159,24 @@ Only if you switch on the Webhooks add-on. Alert and product details, your site 
 
 == Screenshots ==
 
-1. WooCommerce low stock alert dashboard with low stock and out of stock counts, alert chart and recent notifications
-2. Low stock alert rules for WooCommerce, ordered by priority with an on and off switch
-3. WooCommerce stock alert rule editor with product scope, low stock threshold conditions and notification channels
+1. WooCommerce low stock dashboard with low stock and out of stock counts, alert trend and stock status chart
+2. Low stock alert rules for WooCommerce, ordered by priority with an on and off switch (more than one rule is Pro)
+3. WooCommerce stock alert rule editor with product scope and low stock threshold conditions
 4. WooCommerce stock notification log showing which low stock alerts were sent or failed (Pro)
 5. WooCommerce inventory screen to set a low stock threshold for each product (Pro)
 6. WooCommerce low stock alert settings to stop duplicate emails, set a cooldown and get back in stock alerts
+7. Add-ons for Slack, Discord, Webhooks and Reports, switched on with one click
 
 == Changelog ==
+
+= 3.1.0 =
+
+* New: Redesigned dashboard with stock cards, alert trend, stock status chart, needs attention list and inventory table
+* New: Redesigned Add-ons screen with plan and status filters
+* New: Redesigned Pro pricing screen that marks every feature Free or Pro
+* New: Get Pro link in the admin menu
+* Improve: Documentation and support links open the plugin website
+* Improve: More strings can be translated, including chart dates
 
 = 3.0.0 =
 
@@ -198,9 +210,12 @@ Only if you switch on the Webhooks add-on. Alert and product details, your site 
 
 == Upgrade Notice ==
 
+= 3.1.0 =
+Redesigned dashboard, Add-ons and pricing screens.
+
 = 3.0.0 =
 Major update. Your threshold and recipients carry over as a "Global fallback" rule. New dashboard, alert rules and free Slack, Discord and webhook alerts.
 
 == Developers ==
 
-Extend the plugin with hooks such as `lsaw_should_send_alert`, `lsaw_stock_threshold`, `lsaw_alert_recipients`, `lsaw_register_channels` and `lsaw_register_addons`. See [hooks and filters](https://lowstock.vercel.app/documentation/hooks-and-filters/).
+Extend the plugin with hooks such as `lsaw_should_send_alert`, `lsaw_stock_threshold`, `lsaw_alert_recipients`, `lsaw_register_channels` and `lsaw_register_addons`. See [hooks and filters](https://lowstock.vercel.app/documentation/hooks-and-filters/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=plugin-page&utm_content=hooks-and-filters).

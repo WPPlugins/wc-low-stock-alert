@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import { createRoot } from 'react-dom/client';
 import { Provider, useDispatch } from 'react-redux';
 import store from '@Redux/store';
@@ -80,7 +81,7 @@ const App = () => {
 						// Belt and braces: the menu and every REST route already
 						// check the capability, so this only shows if someone
 						// reaches the mount node another way.
-						'You do not have permission to manage stock alerts.'
+						__( 'You do not have permission to manage stock alerts.', 'wc-low-stock-alert' )
 					}
 				</div>
 			</div>

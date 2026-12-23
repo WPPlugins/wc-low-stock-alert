@@ -21,6 +21,9 @@ class Menu {
 
 	const SLUG = 'low-stock';
 
+	/** The website's pricing page, tagged so menu clicks can be told apart. */
+	const PRICING_URL = 'https://lowstock.vercel.app/pricing/?utm_source=wc-low-stock-alert&utm_medium=plugin&utm_campaign=admin&utm_content=menu-get-pro';
+
 	/**
 	 * Submenu definitions: slug suffix, label, and the hash route it opens.
 	 *
@@ -120,6 +123,28 @@ class Menu {
 
 			$this->screen->register_hook( $hook, $item['route'] );
 		}
+
+		if ( ! lsaw_pro_can_use_premium_code() ) {
+			add_submenu_page(
+				self::SLUG,
+				esc_html__( 'Get Pro', 'wc-low-stock-alert' ),
+				'<span class="dashicons dashicons-awards" aria-hidden="true"></span> ' . esc_html__( 'Get Pro', 'wc-low-stock-alert' ),
+				$cap,
+				self::PRICING_URL
+			);
+
+			add_action( 'admin_print_footer_scripts', array( $this, 'open_get_pro_in_new_tab' ) );
+		}
+	}
+
+	/**
+	 * A submenu entry has no way to ask for a new tab, so the link is marked
+	 * once the menu is on the page.
+	 */
+	public function open_get_pro_in_new_tab() {
+		wp_print_inline_script_tag(
+			"document.querySelectorAll('#adminmenu a[href*=\"utm_content=menu-get-pro\"]').forEach(function(a){a.target='_blank';a.rel='noopener noreferrer';});"
+		);
 	}
 
 	/**
@@ -145,6 +170,9 @@ class Menu {
 		wp_add_inline_style(
 			'admin-menu',
 			'#adminmenu .toplevel_page_' . self::SLUG . ' .wp-menu-image img{width:20px;height:20px;padding:7px 0 0;opacity:1;}'
+			. '#adminmenu .wp-submenu a[href*="utm_content=menu-get-pro"]{background:#f7a600;color:#1d2327 !important;font-weight:600;}'
+			. '#adminmenu .wp-submenu a[href*="utm_content=menu-get-pro"]:hover,#adminmenu .wp-submenu a[href*="utm_content=menu-get-pro"]:focus{background:#ffb81f;}'
+			. '#adminmenu a[href*="utm_content=menu-get-pro"] .dashicons{font-size:16px;width:16px;height:16px;margin-right:2px;}'
 		);
 	}
 }

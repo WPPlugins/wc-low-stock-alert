@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { __ } from '@wordpress/i18n';
 import {
 	API,
 	route,
@@ -41,8 +42,8 @@ export const toggleAddon = createAsyncThunk(
 				showNotification( {
 					type: 'success',
 					message: activate
-						? 'Add-on activated.'
-						: 'Add-on deactivated.',
+						? __( 'Add-on activated.', 'wc-low-stock-alert' )
+						: __( 'Add-on deactivated.', 'wc-low-stock-alert' ),
 				} )
 			);
 
@@ -85,9 +86,6 @@ const initialState = {
 	status: 'idle',
 	error: '',
 	busy: '',
-	// Empty means "no chip selected", which shows every addon — the Add-ons
-	// screen has no "All" chip, so this is what stands in for it.
-	filter: '',
 	search: '',
 };
 
@@ -95,9 +93,6 @@ const addonsSlice = createSlice( {
 	name: 'addons',
 	initialState,
 	reducers: {
-		setAddonFilter: ( state, action ) => {
-			state.filter = action.payload;
-		},
 		setAddonSearch: ( state, action ) => {
 			state.search = action.payload;
 		},
@@ -142,5 +137,5 @@ const addonsSlice = createSlice( {
 	},
 } );
 
-export const { setAddonFilter, setAddonSearch } = addonsSlice.actions;
+export const { setAddonSearch } = addonsSlice.actions;
 export default addonsSlice.reducer;

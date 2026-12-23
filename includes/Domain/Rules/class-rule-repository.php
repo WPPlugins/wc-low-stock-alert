@@ -397,6 +397,8 @@ class Rule_Repository {
 	private function invalidate() {
 		$this->memo = null;
 		Cache::bump( 'rules' );
+		// A rule changes which products count as low.
+		Cache::bump( 'stock' );
 	}
 
 	/**

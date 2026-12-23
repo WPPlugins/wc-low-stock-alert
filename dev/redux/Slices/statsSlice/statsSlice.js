@@ -17,7 +17,7 @@ export const fetchStats = createAsyncThunk(
 );
 
 const initialState = {
-	range: 7,
+	range: 30,
 	cards: {
 		low_stock: 0,
 		out_of_stock: 0,
@@ -26,6 +26,15 @@ const initialState = {
 		failed: 0,
 		pending: 0,
 	},
+	previous: null,
+	stock: {
+		total: 0,
+		in_stock: 0,
+		low_stock: 0,
+		out_of_stock: 0,
+		on_backorder: 0,
+	},
+	attention: [],
 	series: [],
 	topProducts: [],
 	status: 'idle',
@@ -49,6 +58,9 @@ const statsSlice = createSlice( {
 			.addCase( fetchStats.fulfilled, ( state, action ) => {
 				state.status = 'succeeded';
 				state.cards = action.payload?.cards ?? initialState.cards;
+				state.previous = action.payload?.previous ?? null;
+				state.stock = action.payload?.stock ?? initialState.stock;
+				state.attention = action.payload?.attention ?? [];
 				state.series = action.payload?.series ?? [];
 				state.topProducts = action.payload?.top_products ?? [];
 			} )

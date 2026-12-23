@@ -11,7 +11,7 @@ const VARIANTS = {
 	out_of_stock: 'lsaw-badge--out',
 	on_backorder: 'lsaw-badge--backorder',
 	back_in_stock: 'lsaw-badge--info',
-	in_stock: 'lsaw-badge--info',
+	in_stock: 'lsaw-badge--sent',
 	sent: 'lsaw-badge--sent',
 	failed: 'lsaw-badge--out',
 	pending: 'lsaw-badge--pending',

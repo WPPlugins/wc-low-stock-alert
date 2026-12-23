@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { __ } from '@wordpress/i18n';
 import { API, route, resolveError } from '@Utils/helper';
 import { showNotification } from '../notificationSlice/notificationSlice';
 
@@ -31,7 +32,9 @@ export const saveRule = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: id ? 'Rule updated.' : 'Rule created.',
+					message: id
+						? __( 'Rule updated.', 'wc-low-stock-alert' )
+						: __( 'Rule created.', 'wc-low-stock-alert' ),
 				} )
 			);
 
@@ -52,7 +55,7 @@ export const deleteRule = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: 'Rule deleted.',
+					message: __( 'Rule deleted.', 'wc-low-stock-alert' ),
 				} )
 			);
 			return id;

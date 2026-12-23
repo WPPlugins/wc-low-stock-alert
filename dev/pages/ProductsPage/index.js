@@ -106,7 +106,9 @@ const ProductsPage = () => {
 						</thead>
 						<tbody>
 							<tr>
-								<td>Running Shoes — Size 9</td>
+								<td>
+									{ __( 'Running Shoes — Size 9', 'wc-low-stock-alert' ) }
+								</td>
 								<td>1</td>
 								<td>
 									<input
@@ -122,7 +124,9 @@ const ProductsPage = () => {
 								</td>
 							</tr>
 							<tr>
-								<td>Canvas Tote Bag</td>
+								<td>
+									{ __( 'Canvas Tote Bag', 'wc-low-stock-alert' ) }
+								</td>
 								<td>0</td>
 								<td>
 									<input
@@ -267,7 +271,7 @@ const ProductsPage = () => {
 							type="number"
 							min="0"
 							value={ bulkThreshold }
-							placeholder="e.g. 8"
+							placeholder={ __( 'e.g. 8', 'wc-low-stock-alert' ) }
 							onChange={ ( e ) =>
 								setBulkThreshold( e.target.value )
 							}

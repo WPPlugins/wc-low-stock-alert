@@ -3,7 +3,7 @@
  * Plugin Name:       Low Stock Alert for WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/wc-low-stock-alert/
  * Description:       Rule-based low-stock alerting for WooCommerce. Watch the products that matter, decide who hears about it, and see every notification that was sent.
- * Version:           3.0.0
+ * Version:           3.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Tarikul
@@ -27,7 +27,7 @@ define( 'LSAW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
  * emitted assets/build/admin.{VERSION}.js|css filename must all match. Bump the
  * three together or the enqueued path resolves to a file webpack never wrote.
  */
-define( 'LSAW_VERSION', '3.0.0' );
+define( 'LSAW_VERSION', '3.1.0' );
 
 require_once LSAW_PLUGIN_PATH . 'includes/class-autoloader.php';
 \LSAW\Autoloader::register();

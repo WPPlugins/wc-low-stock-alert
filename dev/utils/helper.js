@@ -143,6 +143,31 @@ export const alertTypeLabel = ( type ) =>
 		in_stock: __( 'Healthy', 'wc-low-stock-alert' ),
 	} )[ type ] || __( 'Stock alert', 'wc-low-stock-alert' );
 
+/**
+ * Tag an outbound link, so the website's analytics can tell which button in
+ * the plugin sent the visit. Nothing about the store or the user goes in it.
+ *
+ * @param {string} url     Destination without a query string.
+ * @param {string} content Where in the plugin the link sits.
+ * @return {string} URL with UTM parameters.
+ */
+export const utmLink = ( url, content ) =>
+	`${ url }?${ new URLSearchParams( {
+		utm_source: 'wc-low-stock-alert',
+		utm_medium: 'plugin',
+		utm_campaign: 'admin',
+		utm_content: content,
+	} ) }`;
+
+/** Human label for a product's current stock state. */
+export const stockStateLabel = ( state ) =>
+	( {
+		in_stock: __( 'In stock', 'wc-low-stock-alert' ),
+		low_stock: __( 'Low stock', 'wc-low-stock-alert' ),
+		out_of_stock: __( 'Out of stock', 'wc-low-stock-alert' ),
+		on_backorder: __( 'Backorder', 'wc-low-stock-alert' ),
+	} )[ state ] || state;
+
 /** Human label for a delivery status. */
 export const statusLabel = ( status ) =>
 	( {

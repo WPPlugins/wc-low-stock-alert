@@ -94,10 +94,18 @@ const LogsPage = () => {
 						</thead>
 						<tbody>
 							<tr>
-								<td>Aug 18, 09:14</td>
-								<td>Running Shoes — Size 9</td>
-								<td>Footwear — critical stock</td>
-								<td>Email</td>
+								<td>
+									{ __( 'Aug 18, 09:14', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Running Shoes — Size 9', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Footwear — critical stock', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Email', 'wc-low-stock-alert' ) }
+								</td>
 								<td>
 									<Badge variant="sent">
 										{ statusLabel( 'sent' ) }
@@ -105,10 +113,18 @@ const LogsPage = () => {
 								</td>
 							</tr>
 							<tr>
-								<td>Aug 18, 06:02</td>
-								<td>Canvas Tote Bag</td>
-								<td>Global fallback</td>
-								<td>Email</td>
+								<td>
+									{ __( 'Aug 18, 06:02', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Canvas Tote Bag', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Global fallback', 'wc-low-stock-alert' ) }
+								</td>
+								<td>
+									{ __( 'Email', 'wc-low-stock-alert' ) }
+								</td>
 								<td>
 									<Badge variant="failed">
 										{ statusLabel( 'failed' ) }

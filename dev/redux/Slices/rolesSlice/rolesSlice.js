@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { __, sprintf } from '@wordpress/i18n';
 import { API, route, resolveError } from '@Utils/helper';
 import { showNotification } from '../notificationSlice/notificationSlice';
 
@@ -30,7 +31,11 @@ export const sendTestEmail = createAsyncThunk(
 			dispatch(
 				showNotification( {
 					type: 'success',
-					message: `Test alert sent to ${ data.recipient }.`,
+					message: sprintf(
+						/* translators: %s: email address. */
+						__( 'Test alert sent to %s.', 'wc-low-stock-alert' ),
+						data.recipient
+					),
 				} )
 			);
 

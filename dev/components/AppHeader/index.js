@@ -8,7 +8,7 @@ import {
 	LuChevronRight,
 } from 'react-icons/lu';
 import Button from '@Components/Button';
-import { proActive, imagesUrl } from '@Utils/helper';
+import { proActive, imagesUrl, utmLink } from '@Utils/helper';
 import { licenseConnected, readLicense } from '@Utils/license';
 import { go, goLicense, goPricing } from '../../router';
 
@@ -173,7 +173,10 @@ const AppHeader = ( { route, theme, setTheme } ) => {
 			<div className="flex flex-wrap items-center gap-2">
 				<Button
 					type="link"
-					link="https://wordpress.org/plugins/wc-low-stock-alert/#developers"
+					link={ utmLink(
+						'https://lowstock.vercel.app/documentation/installation/',
+						'header-docs'
+					) }
 					target="_blank"
 					className="lsaw-btn--ghost"
 					ariaLabel={ __( 'Documentation', 'wc-low-stock-alert' ) }
@@ -186,7 +189,10 @@ const AppHeader = ( { route, theme, setTheme } ) => {
 				/>
 				<Button
 					type="link"
-					link="https://wordpress.org/support/plugin/wc-low-stock-alert/"
+					link={ utmLink(
+						'https://wordpress.org/support/plugin/wc-low-stock-alert/',
+						'header-support'
+					) }
 					target="_blank"
 					className="lsaw-btn--ghost"
 					ariaLabel={ __( 'Support', 'wc-low-stock-alert' ) }
